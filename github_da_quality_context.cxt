@@ -1,0 +1,39 @@
+B
+
+12
+8
+
+titanic-eda
+pandas-profiling
+kaggle-housing-tutorial
+ds-notebooks-collection
+covid19-tracker-analysis
+stock-market-eda
+r-exploratory-portfolio
+ml-from-scratch
+data-pipeline-toolkit
+world-happiness-analysis
+github-data-explorer
+data-wrangling-tutorial
+
+Has automated tests (A1)
+Has CI configured (A2)
+Has README with usage instructions (A3)
+Has at least one tagged release (A4)
+Has multiple contributors >= 3 (A5)
+Uses Python as main language (A6)
+Is educational / demo / EDA project (A7)
+Is moderately popular: stars >= 50 (A8)
+
+..X..XX.
+XXXXXX.X
+..X..XXX
+..XXXXXX
+.XXXXX.X
+X.X..XX.
+..X...X.
+X.X.XXXX
+XXXXXXXX
+..XX.XX.
+XXXX.X.X
+.XX..XX.

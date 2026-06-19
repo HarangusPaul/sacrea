@@ -1,0 +1,234 @@
+---
+  Report Plan — 50+ Pages
+
+  Title: Formal Concept Analysis of GitHub Data-Analysis Repositories: From Raw Metadata to Temporal Life Tracks  
+  ---
+  Preliminary pages (~3 pp.)
+
+  - Title page, abstract (200 words), table of contents, list of figures/tables
+
+  ---
+  Chapter 1 — Introduction (~4 pp.)
+
+  1.1 Motivation — why GitHub repositories as a domain
+  1.2 Background — FCA, ToscanaJ, Triadic CA, Temporal CA in one paragraph each
+  1.3 Research questions (one per step)
+  1.4 Report roadmap — what each chapter delivers
+  Source: notebook cell [2] (domain overview paragraph)
+
+  ---
+  Chapter 2 — Dataset and Preprocessing (~6 pp.)
+
+  2.1 Dataset origin — Kaggle "GitHub Repository Metadata", 14,644 repos, 20 columns
+  2.2 Schema table — all columns with type and meaning (from notebook cell [9])
+  2.3 Exploratory data analysis
+  - Distributional summaries (stars: median=0, max=6,173; heavy right skew)
+  - Correlation matrix heatmap
+  - Missingness table (NA ratios per column)
+  2.4 Preprocessing decisions
+  - Log-transform for stars, forks, watchers, issues, PRs, contributors, releases, readme_size
+  - StandardScaler before clustering
+  - Filtering to df_core (dropping rows with nulls in key columns)
+  Sources: notebook cells [4], [5], [13], [14], [15]; github_mv_context_sample.csv (column list)
+
+  ---
+  Chapter 3 — Step 1: First AI/KDDM Analysis (~10 pp.)
+
+  3.1 Feature set — 11 numeric columns used
+  3.2 K-Means clustering (k=4)
+  - Elbow / silhouette justification for k
+  - Cluster profiles table (mean of each feature per cluster, centroid interpretation)
+  - Named clusters: Minimal solo repos, Active solo repos, Small teams, Popular established projects
+  - Visualisation: PCA 2D scatter coloured by cluster
+  3.3 Decision tree — predicting popularity (stars ≥ 50)
+  - Train/test split (80/20, stratified)
+  - Tree depth=5, min_samples_leaf=50
+  - Printed tree rules as propositional statements
+  - Accuracy, precision, recall table; feature importance bar chart
+  3.4 Domain-level knowledge from Step 1 — 5–8 bullet propositions (e.g. "repositories with ≥5 contributors are 3×
+  more likely to have stars ≥ 50")
+  Sources: notebook cells [6], [7], [16], [17], [18], [19]
+
+  ---
+  Chapter 4 — Step 2: Many-Valued Formal Context and Conceptual Scales (~10 pp.)
+
+  4.1 Theory — many-valued contexts and conceptual scaling (half page)
+  4.2 Attribute selection rationale — 13 attributes from df_core (cells [21], [22])
+  4.3 Scale design — one subsection per attribute (table: attribute → scale type → values → rationale)
+
+  ┌─────────────────────────────────────────────────────────────────┬───────────┬──────────────┬───────────────┐
+  │                            Attribute                            │   Scale   │    Values    │   Rationale   │
+  ├─────────────────────────────────────────────────────────────────┼───────────┼──────────────┼───────────────┤
+  │                                                                 │ Ordinal   │ zero / low / │ discovery     │
+  │ stars                                                           │ 4-level   │  medium /    │ tiers         │
+  │                                                                 │           │ high         │               │
+  ├─────────────────────────────────────────────────────────────────┼───────────┼──────────────┼───────────────┤
+  │ forks                                                           │ Ordinal   │ none / few / │ active reuse  │
+  │                                                                 │ 4-level   │  some / many │ signal        │
+  ├─────────────────────────────────────────────────────────────────┼───────────┼──────────────┼───────────────┤
+  │                                                                 │ Ordinal   │ solo / small │ genuine       │
+  │ watchers                                                        │ 3-level   │  / notable   │ interest      │
+  │                                                                 │           │              │ threshold     │
+  ├─────────────────────────────────────────────────────────────────┼───────────┼──────────────┼───────────────┤
+  │ …                                                               │ …         │ …            │ …             │
+  ├─────────────────────────────────────────────────────────────────┼───────────┼──────────────┼───────────────┤
+  │ (full table from github_toscanaj_scales.txt)                    │           │              │               │
+  ├─────────────────────────────────────────────────────────────────┼───────────┼──────────────┼───────────────┤
+  │ 4.4 The 200-object many-valued context — excerpt table from     │           │              │               │
+  │ github_mv_context_sample.csv                                    │           │              │               │
+  ├─────────────────────────────────────────────────────────────────┼───────────┼──────────────┼───────────────┤
+  │ 4.5 The derived binary context — dimensions (200 × 43), excerpt │           │              │               │
+  │  from github_binary_context.csv                                 │           │              │               │
+  ├─────────────────────────────────────────────────────────────────┼───────────┼──────────────┼───────────────┤
+  │ 4.6 ToscanaJ schema — overview of github_toscanaj_schema.csx    │           │              │               │
+  │ diagrams                                                        │           │              │               │
+  ├─────────────────────────────────────────────────────────────────┼───────────┼──────────────┼───────────────┤
+  │ 4.7 Selected concept lattice diagrams — Stars, Contributors,    │           │              │               │
+  │ CI, README, Language, Era — with interpretation per diagram     │           │              │               │
+  ├─────────────────────────────────────────────────────────────────┼───────────┼──────────────┼───────────────┤
+  │ 4.8 Cross-scale observations (e.g. "health_high co-occurs       │           │              │               │
+  │ almost exclusively with ci_has")                                │           │              │               │
+  ├─────────────────────────────────────────────────────────────────┼───────────┼──────────────┼───────────────┤
+  │ Sources: github_toscanaj_scales.txt,                            │           │              │               │
+  │ github_mv_context_sample.csv, github_binary_context.csv,        │           │              │               │
+  │ github_toscanaj_context.cxt, github_toscanaj_schema.csx         │           │              │               │
+  └─────────────────────────────────────────────────────────────────┴───────────┴──────────────┴───────────────┘
+
+  ---
+  Chapter 5 — Step 3: Attribute Exploration (~8 pp.)
+
+  5.1 Theory — attribute exploration algorithm, stem base, counterexamples (1 p.)
+  5.2 Domain and attributes — the 10-object × 8-attribute context
+  - Object selection rationale (from the 200-project dataset)
+  - Full cross-table from github_da_8attr_context.csv
+  - Attribute definitions A1–A8 with thresholds
+  5.3 The CSX schema for the small context — github_da_quality_context.csx diagram walkthrough
+  5.4 Running the exploration — step-by-step: candidate implication, expert response, counterexample or acceptance
+  5.5 Derived implications (stem base), e.g.
+  - A2 → A1 (CI implies tests were set up)
+  - A1 ∧ A2 → A4 (tested + CI projects tend to have at least one release)
+  - A4 ∧ A5 → A8 (released multi-contributor projects are popular)
+  5.6 Concept lattice of the small context — Hasse diagram with labelled nodes
+  5.7 Interpretation — what the implication base says about software quality in data-analysis repos
+  Sources: github_da_8attr_context.csv, github_da_quality_context.csx, github_da_quality_context.cxt
+
+  ---
+  Chapter 6 — Step 4: Triadic Formal Context (~8 pp.)
+
+  6.1 Theory — triadic FCA, triconcepts, TRIAS algorithm summary (1 p.)
+  6.2 Context definition
+  - Objects O: 500 sampled repositories
+  - Attributes A: python_project, contributors_multi, files_large (+ stars_high, forks_many, health_good)
+  - Conditions C: ≤2015, 2016–2019, 2020–2021, ≥2022
+  6.3 Construction from df_core — code logic walkthrough (cells [28], [29])
+  6.4 Attribute frequency per condition — table showing how python_project, contributors_multi, files_large vary
+  across the four eras
+  6.5 Triadic concepts found
+  - Concept 1: Collaborative Older Python Projects (2016–2019) — 6 named repos
+  - Concept 2: Recent large Python projects (≥2022)
+  - Concept 3: Solo small repos stable across all eras
+  6.6 Formal representation of each triconcept (extent, intent, modus)
+  6.7 Domain-level statements per concept
+  Sources: notebook cells [28], [29], [30]
+
+  ---
+  Chapter 7 — Step 5: Temporal Concept Analysis (~7 pp.)
+
+  7.1 Theory — Temporal Concept Analysis, life tracks, abstract scales over time (1 p.)
+  7.2 Temporal context construction
+  - Reference year: 2021
+  - Phases: T0_young (age ≤ 1 yr), T1_mid (1–3 yrs), T2_old (> 3 yrs)
+  - Binary attributes per phase: some_stars, many_forks, has_issues, multi_contributors
+  7.3 Life track table — 5 selected repositories with attribute set per phase
+  | Repo                           | T0_young     | T1_mid       | T2_old |
+  |--------------------------------|--------------|--------------|--------|
+  | IPL_Data_Analysis_Django       | {has_issues} | {has_issues} | {}     |
+  | …                              | …            | …            | …      |
+  | 7.4 Life track interpretations |              |              |        |
+
+  - Always-active: issues persist across all phases
+  - Growth track: forks appear in T1_mid, stars in T2_old
+  - Stalled: attributes present in T0 disappear in T2
+  7.5 Aggregate pattern — what fraction of repos in each phase have each attribute
+  7.6 Conceptual scaling over time — connection to ToscanaJ scales
+  Sources: notebook cells [32], [33], [34], [35], [36]
+
+  ---
+  Chapter 8 — Step 6: Application Domain (~5 pp.)
+
+  8.1 FCA in static code analysis and design recovery — problem setting
+  8.2 Context construction for static analysis — entities as objects, API/module dependencies as attributes
+  8.3 Scaling many-valued metrics (cyclomatic complexity, LOC) into binary attributes
+  8.4 Analogies to the GitHub metadata domain — how contributors_multi, files_large, ci_has mirror software quality
+  attributes
+  8.5 Published results from literature — 2–3 key references
+  Source: notebook cell [38]
+
+  ---
+  Chapter 9 — Discussion (~4 pp.)
+
+  9.1 Comparison across methods — what K-Means found vs. what FCA found
+  9.2 Value added by each step (KDDM → MV context → attribute exploration → triadic → temporal)
+  9.3 Limitations — snapshot data, scale design choices, small context for exploration
+  9.4 Potential extensions — live API, larger exploration context, richer triadic conditions
+
+  ---
+  Chapter 10 — Conclusions (~2 pp.)
+
+  - One paragraph summary per step
+  - Answer to each research question
+  - Final takeaway
+
+  ---
+  References (~1–2 pp.)
+
+  - Dataset citation (Kaggle, isaacoresanya)
+  - Ganter & Wille — Formal Concept Analysis (1999)
+  - Wille — Triadic Concept Analysis
+  - Wolff — Temporal Concept Analysis
+  - Priss — FCA in software engineering
+  - ToscanaJ documentation
+
+  ---
+  Appendices (~3–5 pp.)
+
+  A — Full scale definitions table (from github_toscanaj_scales.txt)
+  B — Decision tree rule listing (from Step 1)
+  C — Complete stem base from attribute exploration
+  D — Triadic context triples table (sample, from Step 4)
+
+  ---
+  Estimated page distribution:
+
+  ┌─────────────────────────────────┬───────┐
+  │             Chapter             │ Pages │
+  ├─────────────────────────────────┼───────┤
+  │ Preliminaries                   │ 3     │
+  ├─────────────────────────────────┼───────┤
+  │ 1 Introduction                  │ 4     │
+  ├─────────────────────────────────┼───────┤
+  │ 2 Dataset & Preprocessing       │ 6     │
+  ├─────────────────────────────────┼───────┤
+  │ 3 Step 1: KDDM Analysis         │ 10    │
+  ├─────────────────────────────────┼───────┤
+  │ 4 Step 2: ToscanaJ + Scales     │ 10    │
+  ├─────────────────────────────────┼───────┤
+  │ 5 Step 3: Attribute Exploration │ 8     │
+  ├─────────────────────────────────┼───────┤
+  │ 6 Step 4: Triadic Context       │ 8     │
+  ├─────────────────────────────────┼───────┤
+  │ 7 Step 5: Temporal CA           │ 7     │
+  ├─────────────────────────────────┼───────┤
+  │ 8 Step 6: Application Domain    │ 5     │
+  ├─────────────────────────────────┼───────┤
+  │ 9 Discussion                    │ 4     │
+  ├─────────────────────────────────┼───────┤
+  │ 10 Conclusions                  │ 2     │
+  ├─────────────────────────────────┼───────┤
+  │ References + Appendices         │ 5     │
+  ├─────────────────────────────────┼───────┤
+  │ Total                           │ ~72   │
+  └─────────────────────────────────┴───────┘
+
+  Every section maps to a specific artifact — notebook cells, one of the four CSV files, one of the two CSX/CXT
+  schemas, or the scales text file — so no section is unsupported by existing material.

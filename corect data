@@ -1,0 +1,883 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<conceptualSchema version="TJ1.0">
+    <manyValuedContext>
+        <objects>
+            <object contextPosition="12" objectId="pandas-profiling">pandas-profiling</object>
+            <object contextPosition="12" objectId="stock-market-eda">stock-market-eda</object>
+            <object contextPosition="12" objectId="ml-from-scratch">ml-from-scratch</object>
+            <object contextPosition="12" objectId="data-pipeline-toolkit">data-pipeline-toolkit</object>
+            <object contextPosition="12" objectId="github-data-explorer">github-data-explorer</object>
+            <object contextPosition="12" objectId="titanic-eda">titanic-eda</object>
+            <object contextPosition="12" objectId="kaggle-housing-tutorial">kaggle-housing-tutorial</object>
+            <object contextPosition="12" objectId="ds-notebooks-collection">ds-notebooks-collection</object>
+            <object contextPosition="12" objectId="covid19-tracker-analysis">covid19-tracker-analysis</object>
+            <object contextPosition="12" objectId="r-exploratory-portfolio">r-exploratory-portfolio</object>
+            <object contextPosition="12" objectId="world-happiness-analysis">world-happiness-analysis</object>
+            <object contextPosition="12" objectId="data-wrangling-tutorial">data-wrangling-tutorial</object>
+        </objects>
+        <types>
+            <xsd:simpleType xmlns:xsd="http://www.w3.org/2001/XMLSchema" name="single valued">
+                <xsd:restriction base="xsd:string">
+                    <xsd:enumeration value="X" />
+                </xsd:restriction>
+            </xsd:simpleType>
+        </types>
+        <attributes>
+            <attribute name="Has automated tests (A1)" typeRef="single valued" attributeId="Has automated tests (A1)" />
+            <attribute name="Has CI configured (A2)" typeRef="single valued" attributeId="Has CI configured (A2)" />
+            <attribute name="Has README with usage instructions (A3)" typeRef="single valued" attributeId="Has README with usage instructions (A3)" />
+            <attribute name="Has at least one tagged release (A4)" typeRef="single valued" attributeId="Has at least one tagged release (A4)" />
+            <attribute name="Has multiple contributors, 3 or more (A5)" typeRef="single valued" attributeId="Has multiple contributors, 3 or more (A5)" />
+            <attribute name="Uses Python as main language (A6)" typeRef="single valued" attributeId="Uses Python as main language (A6)" />
+            <attribute name="Is educational / demo / EDA project (A7)" typeRef="single valued" attributeId="Is educational / demo / EDA project (A7)" />
+            <attribute name="Is moderately popular, stars 50+ (A8)" typeRef="single valued" attributeId="Is moderately popular, stars 50+ (A8)" />
+        </attributes>
+        <relation>
+            <tuple value="X" objectRef="data-wrangling-tutorial" attributeRef="Uses Python as main language (A6)" />
+            <tuple value="X" objectRef="data-wrangling-tutorial" attributeRef="Has README with usage instructions (A3)" />
+            <tuple value="X" objectRef="data-wrangling-tutorial" attributeRef="Is educational / demo / EDA project (A7)" />
+            <tuple value="X" objectRef="data-wrangling-tutorial" attributeRef="Has CI configured (A2)" />
+            <tuple value="X" objectRef="titanic-eda" attributeRef="Uses Python as main language (A6)" />
+            <tuple value="X" objectRef="titanic-eda" attributeRef="Has README with usage instructions (A3)" />
+            <tuple value="X" objectRef="titanic-eda" attributeRef="Is educational / demo / EDA project (A7)" />
+            <tuple value="X" objectRef="data-pipeline-toolkit" attributeRef="Uses Python as main language (A6)" />
+            <tuple value="X" objectRef="data-pipeline-toolkit" attributeRef="Is moderately popular, stars 50+ (A8)" />
+            <tuple value="X" objectRef="data-pipeline-toolkit" attributeRef="Has README with usage instructions (A3)" />
+            <tuple value="X" objectRef="data-pipeline-toolkit" attributeRef="Has multiple contributors, 3 or more (A5)" />
+            <tuple value="X" objectRef="data-pipeline-toolkit" attributeRef="Is educational / demo / EDA project (A7)" />
+            <tuple value="X" objectRef="data-pipeline-toolkit" attributeRef="Has CI configured (A2)" />
+            <tuple value="X" objectRef="data-pipeline-toolkit" attributeRef="Has at least one tagged release (A4)" />
+            <tuple value="X" objectRef="data-pipeline-toolkit" attributeRef="Has automated tests (A1)" />
+            <tuple value="X" objectRef="kaggle-housing-tutorial" attributeRef="Uses Python as main language (A6)" />
+            <tuple value="X" objectRef="kaggle-housing-tutorial" attributeRef="Is moderately popular, stars 50+ (A8)" />
+            <tuple value="X" objectRef="kaggle-housing-tutorial" attributeRef="Has README with usage instructions (A3)" />
+            <tuple value="X" objectRef="kaggle-housing-tutorial" attributeRef="Is educational / demo / EDA project (A7)" />
+            <tuple value="X" objectRef="pandas-profiling" attributeRef="Uses Python as main language (A6)" />
+            <tuple value="X" objectRef="pandas-profiling" attributeRef="Is moderately popular, stars 50+ (A8)" />
+            <tuple value="X" objectRef="pandas-profiling" attributeRef="Has README with usage instructions (A3)" />
+            <tuple value="X" objectRef="pandas-profiling" attributeRef="Has multiple contributors, 3 or more (A5)" />
+            <tuple value="X" objectRef="pandas-profiling" attributeRef="Has CI configured (A2)" />
+            <tuple value="X" objectRef="pandas-profiling" attributeRef="Has at least one tagged release (A4)" />
+            <tuple value="X" objectRef="pandas-profiling" attributeRef="Has automated tests (A1)" />
+            <tuple value="X" objectRef="stock-market-eda" attributeRef="Uses Python as main language (A6)" />
+            <tuple value="X" objectRef="stock-market-eda" attributeRef="Has README with usage instructions (A3)" />
+            <tuple value="X" objectRef="stock-market-eda" attributeRef="Is educational / demo / EDA project (A7)" />
+            <tuple value="X" objectRef="stock-market-eda" attributeRef="Has automated tests (A1)" />
+            <tuple value="X" objectRef="world-happiness-analysis" attributeRef="Uses Python as main language (A6)" />
+            <tuple value="X" objectRef="world-happiness-analysis" attributeRef="Has README with usage instructions (A3)" />
+            <tuple value="X" objectRef="world-happiness-analysis" attributeRef="Is educational / demo / EDA project (A7)" />
+            <tuple value="X" objectRef="world-happiness-analysis" attributeRef="Has at least one tagged release (A4)" />
+            <tuple value="X" objectRef="covid19-tracker-analysis" attributeRef="Uses Python as main language (A6)" />
+            <tuple value="X" objectRef="covid19-tracker-analysis" attributeRef="Is moderately popular, stars 50+ (A8)" />
+            <tuple value="X" objectRef="covid19-tracker-analysis" attributeRef="Has README with usage instructions (A3)" />
+            <tuple value="X" objectRef="covid19-tracker-analysis" attributeRef="Has multiple contributors, 3 or more (A5)" />
+            <tuple value="X" objectRef="covid19-tracker-analysis" attributeRef="Has CI configured (A2)" />
+            <tuple value="X" objectRef="covid19-tracker-analysis" attributeRef="Has at least one tagged release (A4)" />
+            <tuple value="X" objectRef="ml-from-scratch" attributeRef="Uses Python as main language (A6)" />
+            <tuple value="X" objectRef="ml-from-scratch" attributeRef="Is moderately popular, stars 50+ (A8)" />
+            <tuple value="X" objectRef="ml-from-scratch" attributeRef="Has README with usage instructions (A3)" />
+            <tuple value="X" objectRef="ml-from-scratch" attributeRef="Has multiple contributors, 3 or more (A5)" />
+            <tuple value="X" objectRef="ml-from-scratch" attributeRef="Is educational / demo / EDA project (A7)" />
+            <tuple value="X" objectRef="ml-from-scratch" attributeRef="Has automated tests (A1)" />
+            <tuple value="X" objectRef="r-exploratory-portfolio" attributeRef="Has README with usage instructions (A3)" />
+            <tuple value="X" objectRef="r-exploratory-portfolio" attributeRef="Is educational / demo / EDA project (A7)" />
+            <tuple value="X" objectRef="ds-notebooks-collection" attributeRef="Uses Python as main language (A6)" />
+            <tuple value="X" objectRef="ds-notebooks-collection" attributeRef="Is moderately popular, stars 50+ (A8)" />
+            <tuple value="X" objectRef="ds-notebooks-collection" attributeRef="Has README with usage instructions (A3)" />
+            <tuple value="X" objectRef="ds-notebooks-collection" attributeRef="Has multiple contributors, 3 or more (A5)" />
+            <tuple value="X" objectRef="ds-notebooks-collection" attributeRef="Is educational / demo / EDA project (A7)" />
+            <tuple value="X" objectRef="ds-notebooks-collection" attributeRef="Has at least one tagged release (A4)" />
+            <tuple value="X" objectRef="github-data-explorer" attributeRef="Uses Python as main language (A6)" />
+            <tuple value="X" objectRef="github-data-explorer" attributeRef="Is moderately popular, stars 50+ (A8)" />
+            <tuple value="X" objectRef="github-data-explorer" attributeRef="Has README with usage instructions (A3)" />
+            <tuple value="X" objectRef="github-data-explorer" attributeRef="Has CI configured (A2)" />
+            <tuple value="X" objectRef="github-data-explorer" attributeRef="Has at least one tagged release (A4)" />
+            <tuple value="X" objectRef="github-data-explorer" attributeRef="Has automated tests (A1)" />
+        </relation>
+    </manyValuedContext>
+    <queries />
+    <diagram title="A1: Has automated tests">
+        <node id="top">
+            <position x="0.0" y="-0.0" />
+            <attributeLabelStyle>
+                <offset x="0.0" y="-0.0" />
+                <backgroundColor>#ffffffff</backgroundColor>
+                <textColor>#ff000000</textColor>
+                <textAlignment>left</textAlignment>
+            </attributeLabelStyle>
+            <objectLabelStyle>
+                <offset x="0.0" y="-0.0" />
+                <backgroundColor>#ffffffff</backgroundColor>
+                <textColor>#ff000000</textColor>
+                <textAlignment>left</textAlignment>
+            </objectLabelStyle>
+            <concept>
+                <objectContingent />
+                <attributeContingent />
+            </concept>
+        </node>
+        <node id="yes">
+            <position x="-70.0" y="100.0" />
+            <attributeLabelStyle>
+                <offset x="0.0" y="-0.0" />
+                <backgroundColor>#ffffffff</backgroundColor>
+                <textColor>#ff000000</textColor>
+                <textAlignment>left</textAlignment>
+            </attributeLabelStyle>
+            <objectLabelStyle>
+                <offset x="0.0" y="-0.0" />
+                <backgroundColor>#ffffffff</backgroundColor>
+                <textColor>#ff000000</textColor>
+                <textAlignment>left</textAlignment>
+            </objectLabelStyle>
+            <concept>
+                <objectContingent>
+                    <object contextPosition="12">pandas-profiling</object>
+                    <object contextPosition="12">stock-market-eda</object>
+                    <object contextPosition="12">ml-from-scratch</object>
+                    <object contextPosition="12">data-pipeline-toolkit</object>
+                    <object contextPosition="12">github-data-explorer</object>
+                </objectContingent>
+                <attributeContingent>
+                    <attribute>Has automated tests (A1)</attribute>
+                </attributeContingent>
+            </concept>
+        </node>
+        <node id="no">
+            <position x="70.0" y="100.0" />
+            <attributeLabelStyle>
+                <offset x="0.0" y="-0.0" />
+                <backgroundColor>#ffffffff</backgroundColor>
+                <textColor>#ff000000</textColor>
+                <textAlignment>left</textAlignment>
+            </attributeLabelStyle>
+            <objectLabelStyle>
+                <offset x="0.0" y="-0.0" />
+                <backgroundColor>#ffffffff</backgroundColor>
+                <textColor>#ff000000</textColor>
+                <textAlignment>left</textAlignment>
+            </objectLabelStyle>
+            <concept>
+                <objectContingent>
+                    <object contextPosition="12">titanic-eda</object>
+                    <object contextPosition="12">kaggle-housing-tutorial</object>
+                    <object contextPosition="12">ds-notebooks-collection</object>
+                    <object contextPosition="12">covid19-tracker-analysis</object>
+                    <object contextPosition="12">r-exploratory-portfolio</object>
+                    <object contextPosition="12">world-happiness-analysis</object>
+                    <object contextPosition="12">data-wrangling-tutorial</object>
+                </objectContingent>
+                <attributeContingent />
+            </concept>
+        </node>
+        <node id="bottom">
+            <position x="0.0" y="200.0" />
+            <attributeLabelStyle>
+                <offset x="0.0" y="-0.0" />
+                <backgroundColor>#ffffffff</backgroundColor>
+                <textColor>#ff000000</textColor>
+                <textAlignment>left</textAlignment>
+            </attributeLabelStyle>
+            <objectLabelStyle>
+                <offset x="0.0" y="-0.0" />
+                <backgroundColor>#ffffffff</backgroundColor>
+                <textColor>#ff000000</textColor>
+                <textAlignment>left</textAlignment>
+            </objectLabelStyle>
+            <concept>
+                <objectContingent />
+                <attributeContingent />
+            </concept>
+        </node>
+        <edge from="top" to="yes" />
+        <edge from="top" to="no" />
+        <edge from="yes" to="bottom" />
+        <edge from="no" to="bottom" />
+    </diagram>
+    <diagram title="A2: Has CI configured">
+        <node id="top">
+            <position x="0.0" y="-0.0" />
+            <attributeLabelStyle>
+                <offset x="0.0" y="-0.0" />
+                <backgroundColor>#ffffffff</backgroundColor>
+                <textColor>#ff000000</textColor>
+                <textAlignment>left</textAlignment>
+            </attributeLabelStyle>
+            <objectLabelStyle>
+                <offset x="0.0" y="-0.0" />
+                <backgroundColor>#ffffffff</backgroundColor>
+                <textColor>#ff000000</textColor>
+                <textAlignment>left</textAlignment>
+            </objectLabelStyle>
+            <concept>
+                <objectContingent />
+                <attributeContingent />
+            </concept>
+        </node>
+        <node id="yes">
+            <position x="-70.0" y="100.0" />
+            <attributeLabelStyle>
+                <offset x="0.0" y="-0.0" />
+                <backgroundColor>#ffffffff</backgroundColor>
+                <textColor>#ff000000</textColor>
+                <textAlignment>left</textAlignment>
+            </attributeLabelStyle>
+            <objectLabelStyle>
+                <offset x="0.0" y="-0.0" />
+                <backgroundColor>#ffffffff</backgroundColor>
+                <textColor>#ff000000</textColor>
+                <textAlignment>left</textAlignment>
+            </objectLabelStyle>
+            <concept>
+                <objectContingent>
+                    <object contextPosition="12">pandas-profiling</object>
+                    <object contextPosition="12">covid19-tracker-analysis</object>
+                    <object contextPosition="12">data-pipeline-toolkit</object>
+                    <object contextPosition="12">github-data-explorer</object>
+                    <object contextPosition="12">data-wrangling-tutorial</object>
+                </objectContingent>
+                <attributeContingent>
+                    <attribute>Has CI configured (A2)</attribute>
+                </attributeContingent>
+            </concept>
+        </node>
+        <node id="no">
+            <position x="70.0" y="100.0" />
+            <attributeLabelStyle>
+                <offset x="0.0" y="-0.0" />
+                <backgroundColor>#ffffffff</backgroundColor>
+                <textColor>#ff000000</textColor>
+                <textAlignment>left</textAlignment>
+            </attributeLabelStyle>
+            <objectLabelStyle>
+                <offset x="0.0" y="-0.0" />
+                <backgroundColor>#ffffffff</backgroundColor>
+                <textColor>#ff000000</textColor>
+                <textAlignment>left</textAlignment>
+            </objectLabelStyle>
+            <concept>
+                <objectContingent>
+                    <object contextPosition="12">titanic-eda</object>
+                    <object contextPosition="12">kaggle-housing-tutorial</object>
+                    <object contextPosition="12">ds-notebooks-collection</object>
+                    <object contextPosition="12">stock-market-eda</object>
+                    <object contextPosition="12">r-exploratory-portfolio</object>
+                    <object contextPosition="12">ml-from-scratch</object>
+                    <object contextPosition="12">world-happiness-analysis</object>
+                </objectContingent>
+                <attributeContingent />
+            </concept>
+        </node>
+        <node id="bottom">
+            <position x="0.0" y="200.0" />
+            <attributeLabelStyle>
+                <offset x="0.0" y="-0.0" />
+                <backgroundColor>#ffffffff</backgroundColor>
+                <textColor>#ff000000</textColor>
+                <textAlignment>left</textAlignment>
+            </attributeLabelStyle>
+            <objectLabelStyle>
+                <offset x="0.0" y="-0.0" />
+                <backgroundColor>#ffffffff</backgroundColor>
+                <textColor>#ff000000</textColor>
+                <textAlignment>left</textAlignment>
+            </objectLabelStyle>
+            <concept>
+                <objectContingent />
+                <attributeContingent />
+            </concept>
+        </node>
+        <edge from="top" to="yes" />
+        <edge from="top" to="no" />
+        <edge from="yes" to="bottom" />
+        <edge from="no" to="bottom" />
+    </diagram>
+    <diagram title="A3: Has README with usage instructions">
+        <node id="top">
+            <position x="0.0" y="-0.0" />
+            <attributeLabelStyle>
+                <offset x="0.0" y="-0.0" />
+                <backgroundColor>#ffffffff</backgroundColor>
+                <textColor>#ff000000</textColor>
+                <textAlignment>left</textAlignment>
+            </attributeLabelStyle>
+            <objectLabelStyle>
+                <offset x="0.0" y="-0.0" />
+                <backgroundColor>#ffffffff</backgroundColor>
+                <textColor>#ff000000</textColor>
+                <textAlignment>left</textAlignment>
+            </objectLabelStyle>
+            <concept>
+                <objectContingent />
+                <attributeContingent />
+            </concept>
+        </node>
+        <node id="yes">
+            <position x="-70.0" y="100.0" />
+            <attributeLabelStyle>
+                <offset x="0.0" y="-0.0" />
+                <backgroundColor>#ffffffff</backgroundColor>
+                <textColor>#ff000000</textColor>
+                <textAlignment>left</textAlignment>
+            </attributeLabelStyle>
+            <objectLabelStyle>
+                <offset x="0.0" y="-0.0" />
+                <backgroundColor>#ffffffff</backgroundColor>
+                <textColor>#ff000000</textColor>
+                <textAlignment>left</textAlignment>
+            </objectLabelStyle>
+            <concept>
+                <objectContingent>
+                    <object contextPosition="12">titanic-eda</object>
+                    <object contextPosition="12">pandas-profiling</object>
+                    <object contextPosition="12">kaggle-housing-tutorial</object>
+                    <object contextPosition="12">ds-notebooks-collection</object>
+                    <object contextPosition="12">covid19-tracker-analysis</object>
+                    <object contextPosition="12">stock-market-eda</object>
+                    <object contextPosition="12">r-exploratory-portfolio</object>
+                    <object contextPosition="12">ml-from-scratch</object>
+                    <object contextPosition="12">data-pipeline-toolkit</object>
+                    <object contextPosition="12">world-happiness-analysis</object>
+                    <object contextPosition="12">github-data-explorer</object>
+                    <object contextPosition="12">data-wrangling-tutorial</object>
+                </objectContingent>
+                <attributeContingent>
+                    <attribute>Has README with usage instructions (A3)</attribute>
+                </attributeContingent>
+            </concept>
+        </node>
+        <node id="no">
+            <position x="70.0" y="100.0" />
+            <attributeLabelStyle>
+                <offset x="0.0" y="-0.0" />
+                <backgroundColor>#ffffffff</backgroundColor>
+                <textColor>#ff000000</textColor>
+                <textAlignment>left</textAlignment>
+            </attributeLabelStyle>
+            <objectLabelStyle>
+                <offset x="0.0" y="-0.0" />
+                <backgroundColor>#ffffffff</backgroundColor>
+                <textColor>#ff000000</textColor>
+                <textAlignment>left</textAlignment>
+            </objectLabelStyle>
+            <concept>
+                <objectContingent />
+                <attributeContingent />
+            </concept>
+        </node>
+        <node id="bottom">
+            <position x="0.0" y="200.0" />
+            <attributeLabelStyle>
+                <offset x="0.0" y="-0.0" />
+                <backgroundColor>#ffffffff</backgroundColor>
+                <textColor>#ff000000</textColor>
+                <textAlignment>left</textAlignment>
+            </attributeLabelStyle>
+            <objectLabelStyle>
+                <offset x="0.0" y="-0.0" />
+                <backgroundColor>#ffffffff</backgroundColor>
+                <textColor>#ff000000</textColor>
+                <textAlignment>left</textAlignment>
+            </objectLabelStyle>
+            <concept>
+                <objectContingent />
+                <attributeContingent />
+            </concept>
+        </node>
+        <edge from="top" to="yes" />
+        <edge from="top" to="no" />
+        <edge from="yes" to="bottom" />
+        <edge from="no" to="bottom" />
+    </diagram>
+    <diagram title="A4: Has at least one tagged release">
+        <node id="top">
+            <position x="0.0" y="-0.0" />
+            <attributeLabelStyle>
+                <offset x="0.0" y="-0.0" />
+                <backgroundColor>#ffffffff</backgroundColor>
+                <textColor>#ff000000</textColor>
+                <textAlignment>left</textAlignment>
+            </attributeLabelStyle>
+            <objectLabelStyle>
+                <offset x="0.0" y="-0.0" />
+                <backgroundColor>#ffffffff</backgroundColor>
+                <textColor>#ff000000</textColor>
+                <textAlignment>left</textAlignment>
+            </objectLabelStyle>
+            <concept>
+                <objectContingent />
+                <attributeContingent />
+            </concept>
+        </node>
+        <node id="yes">
+            <position x="-70.0" y="100.0" />
+            <attributeLabelStyle>
+                <offset x="0.0" y="-0.0" />
+                <backgroundColor>#ffffffff</backgroundColor>
+                <textColor>#ff000000</textColor>
+                <textAlignment>left</textAlignment>
+            </attributeLabelStyle>
+            <objectLabelStyle>
+                <offset x="0.0" y="-0.0" />
+                <backgroundColor>#ffffffff</backgroundColor>
+                <textColor>#ff000000</textColor>
+                <textAlignment>left</textAlignment>
+            </objectLabelStyle>
+            <concept>
+                <objectContingent>
+                    <object contextPosition="12">pandas-profiling</object>
+                    <object contextPosition="12">ds-notebooks-collection</object>
+                    <object contextPosition="12">covid19-tracker-analysis</object>
+                    <object contextPosition="12">data-pipeline-toolkit</object>
+                    <object contextPosition="12">world-happiness-analysis</object>
+                    <object contextPosition="12">github-data-explorer</object>
+                </objectContingent>
+                <attributeContingent>
+                    <attribute>Has at least one tagged release (A4)</attribute>
+                </attributeContingent>
+            </concept>
+        </node>
+        <node id="no">
+            <position x="70.0" y="100.0" />
+            <attributeLabelStyle>
+                <offset x="0.0" y="-0.0" />
+                <backgroundColor>#ffffffff</backgroundColor>
+                <textColor>#ff000000</textColor>
+                <textAlignment>left</textAlignment>
+            </attributeLabelStyle>
+            <objectLabelStyle>
+                <offset x="0.0" y="-0.0" />
+                <backgroundColor>#ffffffff</backgroundColor>
+                <textColor>#ff000000</textColor>
+                <textAlignment>left</textAlignment>
+            </objectLabelStyle>
+            <concept>
+                <objectContingent>
+                    <object contextPosition="12">titanic-eda</object>
+                    <object contextPosition="12">kaggle-housing-tutorial</object>
+                    <object contextPosition="12">stock-market-eda</object>
+                    <object contextPosition="12">r-exploratory-portfolio</object>
+                    <object contextPosition="12">ml-from-scratch</object>
+                    <object contextPosition="12">data-wrangling-tutorial</object>
+                </objectContingent>
+                <attributeContingent />
+            </concept>
+        </node>
+        <node id="bottom">
+            <position x="0.0" y="200.0" />
+            <attributeLabelStyle>
+                <offset x="0.0" y="-0.0" />
+                <backgroundColor>#ffffffff</backgroundColor>
+                <textColor>#ff000000</textColor>
+                <textAlignment>left</textAlignment>
+            </attributeLabelStyle>
+            <objectLabelStyle>
+                <offset x="0.0" y="-0.0" />
+                <backgroundColor>#ffffffff</backgroundColor>
+                <textColor>#ff000000</textColor>
+                <textAlignment>left</textAlignment>
+            </objectLabelStyle>
+            <concept>
+                <objectContingent />
+                <attributeContingent />
+            </concept>
+        </node>
+        <edge from="top" to="yes" />
+        <edge from="top" to="no" />
+        <edge from="yes" to="bottom" />
+        <edge from="no" to="bottom" />
+    </diagram>
+    <diagram title="A5: Has multiple contributors">
+        <node id="top">
+            <position x="0.0" y="-0.0" />
+            <attributeLabelStyle>
+                <offset x="0.0" y="-0.0" />
+                <backgroundColor>#ffffffff</backgroundColor>
+                <textColor>#ff000000</textColor>
+                <textAlignment>left</textAlignment>
+            </attributeLabelStyle>
+            <objectLabelStyle>
+                <offset x="0.0" y="-0.0" />
+                <backgroundColor>#ffffffff</backgroundColor>
+                <textColor>#ff000000</textColor>
+                <textAlignment>left</textAlignment>
+            </objectLabelStyle>
+            <concept>
+                <objectContingent />
+                <attributeContingent />
+            </concept>
+        </node>
+        <node id="yes">
+            <position x="-70.0" y="100.0" />
+            <attributeLabelStyle>
+                <offset x="0.0" y="-0.0" />
+                <backgroundColor>#ffffffff</backgroundColor>
+                <textColor>#ff000000</textColor>
+                <textAlignment>left</textAlignment>
+            </attributeLabelStyle>
+            <objectLabelStyle>
+                <offset x="0.0" y="-0.0" />
+                <backgroundColor>#ffffffff</backgroundColor>
+                <textColor>#ff000000</textColor>
+                <textAlignment>left</textAlignment>
+            </objectLabelStyle>
+            <concept>
+                <objectContingent>
+                    <object contextPosition="12">pandas-profiling</object>
+                    <object contextPosition="12">ds-notebooks-collection</object>
+                    <object contextPosition="12">covid19-tracker-analysis</object>
+                    <object contextPosition="12">ml-from-scratch</object>
+                    <object contextPosition="12">data-pipeline-toolkit</object>
+                </objectContingent>
+                <attributeContingent>
+                    <attribute>Has multiple contributors, 3 or more (A5)</attribute>
+                </attributeContingent>
+            </concept>
+        </node>
+        <node id="no">
+            <position x="70.0" y="100.0" />
+            <attributeLabelStyle>
+                <offset x="0.0" y="-0.0" />
+                <backgroundColor>#ffffffff</backgroundColor>
+                <textColor>#ff000000</textColor>
+                <textAlignment>left</textAlignment>
+            </attributeLabelStyle>
+            <objectLabelStyle>
+                <offset x="0.0" y="-0.0" />
+                <backgroundColor>#ffffffff</backgroundColor>
+                <textColor>#ff000000</textColor>
+                <textAlignment>left</textAlignment>
+            </objectLabelStyle>
+            <concept>
+                <objectContingent>
+                    <object contextPosition="12">titanic-eda</object>
+                    <object contextPosition="12">kaggle-housing-tutorial</object>
+                    <object contextPosition="12">stock-market-eda</object>
+                    <object contextPosition="12">r-exploratory-portfolio</object>
+                    <object contextPosition="12">world-happiness-analysis</object>
+                    <object contextPosition="12">github-data-explorer</object>
+                    <object contextPosition="12">data-wrangling-tutorial</object>
+                </objectContingent>
+                <attributeContingent />
+            </concept>
+        </node>
+        <node id="bottom">
+            <position x="0.0" y="200.0" />
+            <attributeLabelStyle>
+                <offset x="0.0" y="-0.0" />
+                <backgroundColor>#ffffffff</backgroundColor>
+                <textColor>#ff000000</textColor>
+                <textAlignment>left</textAlignment>
+            </attributeLabelStyle>
+            <objectLabelStyle>
+                <offset x="0.0" y="-0.0" />
+                <backgroundColor>#ffffffff</backgroundColor>
+                <textColor>#ff000000</textColor>
+                <textAlignment>left</textAlignment>
+            </objectLabelStyle>
+            <concept>
+                <objectContingent />
+                <attributeContingent />
+            </concept>
+        </node>
+        <edge from="top" to="yes" />
+        <edge from="top" to="no" />
+        <edge from="yes" to="bottom" />
+        <edge from="no" to="bottom" />
+    </diagram>
+    <diagram title="A6: Uses Python as main language">
+        <node id="top">
+            <position x="0.0" y="-0.0" />
+            <attributeLabelStyle>
+                <offset x="0.0" y="-0.0" />
+                <backgroundColor>#ffffffff</backgroundColor>
+                <textColor>#ff000000</textColor>
+                <textAlignment>left</textAlignment>
+            </attributeLabelStyle>
+            <objectLabelStyle>
+                <offset x="0.0" y="-0.0" />
+                <backgroundColor>#ffffffff</backgroundColor>
+                <textColor>#ff000000</textColor>
+                <textAlignment>left</textAlignment>
+            </objectLabelStyle>
+            <concept>
+                <objectContingent />
+                <attributeContingent />
+            </concept>
+        </node>
+        <node id="yes">
+            <position x="-70.0" y="100.0" />
+            <attributeLabelStyle>
+                <offset x="0.0" y="-0.0" />
+                <backgroundColor>#ffffffff</backgroundColor>
+                <textColor>#ff000000</textColor>
+                <textAlignment>left</textAlignment>
+            </attributeLabelStyle>
+            <objectLabelStyle>
+                <offset x="0.0" y="-0.0" />
+                <backgroundColor>#ffffffff</backgroundColor>
+                <textColor>#ff000000</textColor>
+                <textAlignment>left</textAlignment>
+            </objectLabelStyle>
+            <concept>
+                <objectContingent>
+                    <object contextPosition="12">titanic-eda</object>
+                    <object contextPosition="12">pandas-profiling</object>
+                    <object contextPosition="12">kaggle-housing-tutorial</object>
+                    <object contextPosition="12">ds-notebooks-collection</object>
+                    <object contextPosition="12">covid19-tracker-analysis</object>
+                    <object contextPosition="12">stock-market-eda</object>
+                    <object contextPosition="12">ml-from-scratch</object>
+                    <object contextPosition="12">data-pipeline-toolkit</object>
+                    <object contextPosition="12">world-happiness-analysis</object>
+                    <object contextPosition="12">github-data-explorer</object>
+                    <object contextPosition="12">data-wrangling-tutorial</object>
+                </objectContingent>
+                <attributeContingent>
+                    <attribute>Uses Python as main language (A6)</attribute>
+                </attributeContingent>
+            </concept>
+        </node>
+        <node id="no">
+            <position x="70.0" y="100.0" />
+            <attributeLabelStyle>
+                <offset x="0.0" y="-0.0" />
+                <backgroundColor>#ffffffff</backgroundColor>
+                <textColor>#ff000000</textColor>
+                <textAlignment>left</textAlignment>
+            </attributeLabelStyle>
+            <objectLabelStyle>
+                <offset x="0.0" y="-0.0" />
+                <backgroundColor>#ffffffff</backgroundColor>
+                <textColor>#ff000000</textColor>
+                <textAlignment>left</textAlignment>
+            </objectLabelStyle>
+            <concept>
+                <objectContingent>
+                    <object contextPosition="12">r-exploratory-portfolio</object>
+                </objectContingent>
+                <attributeContingent />
+            </concept>
+        </node>
+        <node id="bottom">
+            <position x="0.0" y="200.0" />
+            <attributeLabelStyle>
+                <offset x="0.0" y="-0.0" />
+                <backgroundColor>#ffffffff</backgroundColor>
+                <textColor>#ff000000</textColor>
+                <textAlignment>left</textAlignment>
+            </attributeLabelStyle>
+            <objectLabelStyle>
+                <offset x="0.0" y="-0.0" />
+                <backgroundColor>#ffffffff</backgroundColor>
+                <textColor>#ff000000</textColor>
+                <textAlignment>left</textAlignment>
+            </objectLabelStyle>
+            <concept>
+                <objectContingent />
+                <attributeContingent />
+            </concept>
+        </node>
+        <edge from="top" to="yes" />
+        <edge from="top" to="no" />
+        <edge from="yes" to="bottom" />
+        <edge from="no" to="bottom" />
+    </diagram>
+    <diagram title="A7: Is educational / demo / EDA project">
+        <node id="top">
+            <position x="0.0" y="-0.0" />
+            <attributeLabelStyle>
+                <offset x="0.0" y="-0.0" />
+                <backgroundColor>#ffffffff</backgroundColor>
+                <textColor>#ff000000</textColor>
+                <textAlignment>left</textAlignment>
+            </attributeLabelStyle>
+            <objectLabelStyle>
+                <offset x="0.0" y="-0.0" />
+                <backgroundColor>#ffffffff</backgroundColor>
+                <textColor>#ff000000</textColor>
+                <textAlignment>left</textAlignment>
+            </objectLabelStyle>
+            <concept>
+                <objectContingent />
+                <attributeContingent />
+            </concept>
+        </node>
+        <node id="yes">
+            <position x="-70.0" y="100.0" />
+            <attributeLabelStyle>
+                <offset x="0.0" y="-0.0" />
+                <backgroundColor>#ffffffff</backgroundColor>
+                <textColor>#ff000000</textColor>
+                <textAlignment>left</textAlignment>
+            </attributeLabelStyle>
+            <objectLabelStyle>
+                <offset x="0.0" y="-0.0" />
+                <backgroundColor>#ffffffff</backgroundColor>
+                <textColor>#ff000000</textColor>
+                <textAlignment>left</textAlignment>
+            </objectLabelStyle>
+            <concept>
+                <objectContingent>
+                    <object contextPosition="12">titanic-eda</object>
+                    <object contextPosition="12">kaggle-housing-tutorial</object>
+                    <object contextPosition="12">ds-notebooks-collection</object>
+                    <object contextPosition="12">stock-market-eda</object>
+                    <object contextPosition="12">r-exploratory-portfolio</object>
+                    <object contextPosition="12">ml-from-scratch</object>
+                    <object contextPosition="12">data-pipeline-toolkit</object>
+                    <object contextPosition="12">world-happiness-analysis</object>
+                    <object contextPosition="12">data-wrangling-tutorial</object>
+                </objectContingent>
+                <attributeContingent>
+                    <attribute>Is educational / demo / EDA project (A7)</attribute>
+                </attributeContingent>
+            </concept>
+        </node>
+        <node id="no">
+            <position x="70.0" y="100.0" />
+            <attributeLabelStyle>
+                <offset x="0.0" y="-0.0" />
+                <backgroundColor>#ffffffff</backgroundColor>
+                <textColor>#ff000000</textColor>
+                <textAlignment>left</textAlignment>
+            </attributeLabelStyle>
+            <objectLabelStyle>
+                <offset x="0.0" y="-0.0" />
+                <backgroundColor>#ffffffff</backgroundColor>
+                <textColor>#ff000000</textColor>
+                <textAlignment>left</textAlignment>
+            </objectLabelStyle>
+            <concept>
+                <objectContingent>
+                    <object contextPosition="12">pandas-profiling</object>
+                    <object contextPosition="12">covid19-tracker-analysis</object>
+                    <object contextPosition="12">github-data-explorer</object>
+                </objectContingent>
+                <attributeContingent />
+            </concept>
+        </node>
+        <node id="bottom">
+            <position x="0.0" y="200.0" />
+            <attributeLabelStyle>
+                <offset x="0.0" y="-0.0" />
+                <backgroundColor>#ffffffff</backgroundColor>
+                <textColor>#ff000000</textColor>
+                <textAlignment>left</textAlignment>
+            </attributeLabelStyle>
+            <objectLabelStyle>
+                <offset x="0.0" y="-0.0" />
+                <backgroundColor>#ffffffff</backgroundColor>
+                <textColor>#ff000000</textColor>
+                <textAlignment>left</textAlignment>
+            </objectLabelStyle>
+            <concept>
+                <objectContingent />
+                <attributeContingent />
+            </concept>
+        </node>
+        <edge from="top" to="yes" />
+        <edge from="top" to="no" />
+        <edge from="yes" to="bottom" />
+        <edge from="no" to="bottom" />
+    </diagram>
+    <diagram title="A8: Is moderately popular (stars 50+)">
+        <node id="top">
+            <position x="0.0" y="-0.0" />
+            <attributeLabelStyle>
+                <offset x="0.0" y="-0.0" />
+                <backgroundColor>#ffffffff</backgroundColor>
+                <textColor>#ff000000</textColor>
+                <textAlignment>left</textAlignment>
+            </attributeLabelStyle>
+            <objectLabelStyle>
+                <offset x="0.0" y="-0.0" />
+                <backgroundColor>#ffffffff</backgroundColor>
+                <textColor>#ff000000</textColor>
+                <textAlignment>left</textAlignment>
+            </objectLabelStyle>
+            <concept>
+                <objectContingent />
+                <attributeContingent />
+            </concept>
+        </node>
+        <node id="yes">
+            <position x="-70.0" y="100.0" />
+            <attributeLabelStyle>
+                <offset x="0.0" y="-0.0" />
+                <backgroundColor>#ffffffff</backgroundColor>
+                <textColor>#ff000000</textColor>
+                <textAlignment>left</textAlignment>
+            </attributeLabelStyle>
+            <objectLabelStyle>
+                <offset x="0.0" y="-0.0" />
+                <backgroundColor>#ffffffff</backgroundColor>
+                <textColor>#ff000000</textColor>
+                <textAlignment>left</textAlignment>
+            </objectLabelStyle>
+            <concept>
+                <objectContingent>
+                    <object contextPosition="12">pandas-profiling</object>
+                    <object contextPosition="12">kaggle-housing-tutorial</object>
+                    <object contextPosition="12">ds-notebooks-collection</object>
+                    <object contextPosition="12">covid19-tracker-analysis</object>
+                    <object contextPosition="12">ml-from-scratch</object>
+                    <object contextPosition="12">data-pipeline-toolkit</object>
+                    <object contextPosition="12">github-data-explorer</object>
+                </objectContingent>
+                <attributeContingent>
+                    <attribute>Is moderately popular, stars 50+ (A8)</attribute>
+                </attributeContingent>
+            </concept>
+        </node>
+        <node id="no">
+            <position x="70.0" y="100.0" />
+            <attributeLabelStyle>
+                <offset x="0.0" y="-0.0" />
+                <backgroundColor>#ffffffff</backgroundColor>
+                <textColor>#ff000000</textColor>
+                <textAlignment>left</textAlignment>
+            </attributeLabelStyle>
+            <objectLabelStyle>
+                <offset x="0.0" y="-0.0" />
+                <backgroundColor>#ffffffff</backgroundColor>
+                <textColor>#ff000000</textColor>
+                <textAlignment>left</textAlignment>
+            </objectLabelStyle>
+            <concept>
+                <objectContingent>
+                    <object contextPosition="12">titanic-eda</object>
+                    <object contextPosition="12">stock-market-eda</object>
+                    <object contextPosition="12">r-exploratory-portfolio</object>
+                    <object contextPosition="12">world-happiness-analysis</object>
+                    <object contextPosition="12">data-wrangling-tutorial</object>
+                </objectContingent>
+                <attributeContingent />
+            </concept>
+        </node>
+        <node id="bottom">
+            <position x="0.0" y="200.0" />
+            <attributeLabelStyle>
+                <offset x="0.0" y="-0.0" />
+                <backgroundColor>#ffffffff</backgroundColor>
+                <textColor>#ff000000</textColor>
+                <textAlignment>left</textAlignment>
+            </attributeLabelStyle>
+            <objectLabelStyle>
+                <offset x="0.0" y="-0.0" />
+                <backgroundColor>#ffffffff</backgroundColor>
+                <textColor>#ff000000</textColor>
+                <textAlignment>left</textAlignment>
+            </objectLabelStyle>
+            <concept>
+                <objectContingent />
+                <attributeContingent />
+            </concept>
+        </node>
+        <edge from="top" to="yes" />
+        <edge from="top" to="no" />
+        <edge from="yes" to="bottom" />
+        <edge from="no" to="bottom" />
+    </diagram>
+</conceptualSchema>
+

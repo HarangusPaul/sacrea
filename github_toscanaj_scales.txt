@@ -1,0 +1,80 @@
+
+=============================================================
+CONCEPTUAL SCALES – GitHub Repository Metadata (ToscanaJ)
+=============================================================
+
+Attribute 1: stars  [ORDINAL scale – 4 values]
+  stars_zero   : stars == 0          (personal/homework repos)
+  stars_low    : 1 ≤ stars ≤ 9      (small known repos)
+  stars_medium : 10 ≤ stars ≤ 99    (noticed community projects)
+  stars_high   : stars ≥ 100        (popular / widely used)
+  Rationale: distribution is heavily right-skewed (median=0, max=6173).
+             Thresholds align with GitHub "discovery" tiers.
+
+Attribute 2: forks  [ORDINAL scale – 4 values]
+  forks_none : forks == 0
+  forks_few  : 1–4 forks
+  forks_some : 5–49 forks
+  forks_many : ≥ 50 forks
+  Rationale: mirrors stars skew; forks signal active reuse.
+
+Attribute 3: watchers  [ORDINAL scale – 3 values]
+  watchers_solo    : ≤ 1  (owner only)
+  watchers_small   : 2–5
+  watchers_notable : > 5
+  Rationale: watchers default to 1 (repo owner); > 5 indicates genuine interest.
+
+Attribute 4: open_issues_count  [ORDINAL scale – 3 values]
+  issues_none : 0
+  issues_few  : 1–9
+  issues_many : ≥ 10
+  Rationale: many repos have 0 issues; 10+ signals active user base.
+
+Attribute 5: open_pulls_count  [NOMINAL/BINARY scale]
+  pr_none : 0 open PRs   (no collaborative activity visible)
+  pr_open : ≥ 1 open PRs (collaboration in progress)
+
+Attribute 6: contributors  [ORDINAL scale – 3 values]
+  contrib_solo        : 1 contributor
+  contrib_small_team  : 2–5 contributors
+  contrib_larger_team : > 5 contributors
+  Rationale: distinguishes solo work from team projects.
+
+Attribute 7: releases  [ORDINAL scale – 3 values]
+  releases_none : 0 releases  (no versioned deliverables)
+  releases_few  : 1–4 releases
+  releases_many : ≥ 5 releases
+  Rationale: releases reflect software maturity and maintenance discipline.
+
+Attribute 8: community_health_percentage  [ORDINAL scale – 3 values]
+  health_low      : 0–28%   (28 is minimal default score on GitHub)
+  health_moderate : 29–79%
+  health_high     : 80–100%
+  Rationale: GitHub computes this from docs like CONTRIBUTING, CODE_OF_CONDUCT, etc.
+
+Attribute 9: workflow_count  [NOMINAL/BINARY scale]
+  ci_none : 0 workflows  (no CI/CD)
+  ci_has  : ≥ 1 workflow (automated testing / deployment present)
+
+Attribute 10: readme_size_bytes  [ORDINAL scale – 3 values]
+  readme_none  : 0 bytes  (no README)
+  readme_short : 1–999 bytes
+  readme_full  : ≥ 1000 bytes (substantive documentation)
+  Rationale: README quality is a proxy for documentation effort.
+
+Attribute 11: file_count  [ORDINAL scale – 3 values]
+  files_tiny  : 1–5 files   (minimal project)
+  files_small : 6–20 files  (typical project)
+  files_large : > 20 files  (larger codebase)
+
+Attribute 12: language  [NOMINAL scale]
+  lang_Python, lang_Jupyter_Notebook, lang_R, lang_JavaScript, lang_HTML, lang_other
+  Rationale: dataset is heavily Python/Jupyter; these are the meaningful distinctions
+             for a data-science focused collection.
+
+Attribute 13: creation_year  [ORDINAL era scale]
+  era_early  : ≤ 2015   (legacy)
+  era_mid    : 2016-2019 (pre-pandemic growth)
+  era_recent : 2020-2022 (pandemic-era DS boom)
+  era_new    : ≥ 2023   (newest cohort)
+=============================================================

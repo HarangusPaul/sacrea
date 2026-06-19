@@ -1,0 +1,33 @@
+{
+  "permissions": {
+    "allow": [
+      "Bash(unzip -l \"/d/toscana/ToscanaJ-1.7.zip\")",
+      "Bash(mkdir -p /tmp/tj)",
+      "Read(//tmp/**)",
+      "Bash(unzip -o -q \"/d/toscana/ToscanaJ-1.7/ToscanaJ.jar\" -d extracted)",
+      "Bash(java -version)",
+      "Bash(\"/c/Program Files/Java/jdk-24/bin/javap.exe\" -p -c -constants net.sourceforge.toscanaj.parser.CSXParser)",
+      "Bash(awk 'END{print NR-1}' \"D:\\\\toscana\\\\ToscanaJ-1.7\\\\project\\\\github_binary_context.csv\")",
+      "Bash(python3 -)",
+      "Bash(python3 -c ' *)",
+      "Bash(python -c ' *)",
+      "Bash(python *)",
+      "Bash(python3 -c \"import pandas; print\\('ok'\\)\")",
+      "Bash(python3 *)",
+      "Bash(pip install *)",
+      "PowerShell(python -c \"import matplotlib; print\\(matplotlib.__version__\\)\")",
+      "Bash(grep -n \"TO BE COMPLETED\\\\|\\\\\\\\\\\\\\\\chapter\\\\|\\\\\\\\\\\\\\\\section\\\\|\\\\\\\\\\\\\\\\label\" D:/toscana/ToscanaJ-1.7/project/final_report.tex)",
+      "Bash(grep -n \"\\\\\\\\\\\\\\\\chapter\\\\|TO BE COMPLETED\" D:/toscana/ToscanaJ-1.7/project/final_report.tex)",
+      "Bash(grep -n \"\\\\\\\\\\\\\\\\section{\\\\|\\\\\\\\\\\\\\\\subsection{\" \"D:\\\\toscana\\\\ToscanaJ-1.7\\\\project\\\\final_report.tex\")",
+      "Bash(grep -n \"\\\\\\\\\\\\\\\\label{sec:\\\\|\\\\\\\\\\\\\\\\label{subsec:\" \"D:\\\\toscana\\\\ToscanaJ-1.7\\\\project\\\\final_report.tex\")",
+      "Bash(grep -n \"\\\\\\\\\\\\\\\\label{subsec:\\\\|\\\\\\\\\\\\\\\\label{ssec:\" \"D:\\\\toscana\\\\ToscanaJ-1.7\\\\project\\\\final_report.tex\")",
+      "Bash(pdflatex --version)",
+      "Bash(sort -k6,7)",
+      "Read(//d//**)",
+      "Bash(pip show *)",
+      "Read(//c/Users/Paul/**)",
+      "Bash(ls -la *.csv *.csx *.cxt)",
+      "Bash(ls -la /c/Users/Paul/Downloads/*.csv)"
+    ]
+  }
+}

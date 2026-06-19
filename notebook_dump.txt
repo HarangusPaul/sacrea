@@ -1,0 +1,1350 @@
+
+========== CELL 0 (markdown) ==========
+Step 0 – Choose theme  
+- Choose one coherent domain (healthcare, software engineering, job market, ecommerce/recommendation, or thesis‑related).  
+- Decide to reuse this theme across all tasks so the report forms a single unified story.  
+
+Step 1 – Data selection and first AI/KDDM analysis  
+- Select one tabular dataset (≈200–5,000 objects, mixed numeric/categorical/timestamps) that fits FCA, ToscanaJ, and TCA requirements, and document source, schema, and cleaning steps.  
+- Perform EDA in Python (distributions, correlations, missing values) and apply 1–2 algorithms: clustering (k‑means/AGNES/DBSCAN), classification (decision tree/random forest), and/or association rules (Apriori/FP‑Growth) depending on data type.  
+- Extract interpretable rules/patterns, rewrite them as domain‑level propositional knowledge, and prepare report subsections for dataset description, preprocessing, algorithms used, and key patterns with domain interpretation.  
+
+Step 2 – ToscanaJ system  
+- From the main dataset, select 10–20 interesting attributes, export a many‑valued context (objects as rows, attributes as many‑valued columns), and design conceptual scales (nominal/ordinal/interordinal, etc.) for each attribute.  
+- For numeric attributes, define intervals (e.g., low/medium/high or more detailed ranges); for categorical attributes, group values into meaningful superconcepts; keep binary attributes as yes/no style; optionally use overlapping intervals and domain‑based groupings.  
+- Import the context into ToscanaJ, define scales, derive concept lattices and nested line diagrams, explore them for implications and clusters, and document scales, rationale, and 2–3 diagrams with explanations of main concepts and implications.  
+
+Step 3 – Attribute exploration with experts  
+- Choose a focused set of 5–10 attributes (from the main domain or thesis topic) that can be formulated as expert‑judgable statements.  
+- Set up attribute exploration using a tool (ConExp, fcaR, python‑concepts, or semi‑manual), let the system propose implications “A ⇒ B”, present them to domain expert(s), and extend the context with counterexamples when implications are refuted until a stable base is reached.  
+- Collect the final non‑redundant implication set, select 3–5 important implications, describe their domain meaning and impact on domain theory, and add a short reflection on how expert feedback modified the implication base.  
+
+Step 4 – Triadic data and triadic FCA  
+- Identify or construct a triadic context of the form object–attribute–condition (e.g., user–item–time, project–technology–phase, patient–symptom–time/treatment), preferably derived from the main dataset via a natural third dimension (time, environment, role, etc.).  
+- Use a triadic FCA tool/library or a simple implementation to extract triadic concepts (sets of objects, attributes, and conditions).  
+- Analyze concepts to find patterns where certain attributes hold for certain objects under specific conditions/time spans, and document triadic context construction, 2–3 representative triadic concepts, and at least two “under condition C, pattern P emerges” findings with domain interpretation.  
+
+Step 5 – Temporal Concept Analysis (TCA)  
+- Select a temporal dataset where objects evolve over time (project, repository, stock index, patient, country indicator, etc.) and build a temporal context (object states per time slice or timestamped attribute changes).  
+- Model this as a temporal conceptual context (e.g., object–time–attribute) according to course conventions and use a TCA tool to derive conceptual time systems, life tracks, and temporal neighborhoods if available.  
+- Identify and describe life tracks showing how objects move through concept space over time, analyze temporal patterns (stable phases, abrupt changes, cycles), and document data, encoding decisions, workflow, and 1–2 life tracks with interpretations, emphasizing what TCA reveals beyond static FCA.  
+
+Step 6 – FCA application mini‑report  
+- Choose one real FCA application domain aligned with the main theme (software engineering, medicine, recommendation, text mining, etc.) and gather a small set of key examples of FCA use in that domain.  
+- Summarize the problem setting and how FCA is applied: context construction, scaling choices, and lattice analysis.  
+- Describe reported results and advantages (interpretability, discovery of non‑obvious patterns, quality of implications) and integrate this mini‑review as a dedicated section linked to the main project theme.  
+
+Step 7 – Final report structure and integration  
+- Define the final report structure, for example: Introduction and datasets; First‑layer AI/KDDM analysis; ToscanaJ conceptual scaling and knowledge extraction; Attribute exploration and expert knowledge; Triadic FCA and knowledge discovery; Temporal Concept Analysis and life tracks; FCA application in real projects; Conclusions and future work.  
+- Map each assignment task and point value to specific sections in the report and mark this clearly in headings or text.  
+- Ensure consistent use of the chosen theme/domain across all sections (dataset choice, ToscanaJ scales, triadic context, TCA modeling, and application report), and plan figures, tables, and examples needed for each section (e.g., lattices, life tracks, triadic concepts).  
+
+
+========== CELL 1 (markdown) ==========
+# Step 0
+
+========== CELL 2 (markdown) ==========
+In this project I analyze open‑source GitHub repositories using the Kaggle dataset “GitHub Repository Metadata”, which provides metadata for over 14,000 public repositories, including stars, forks, watchers, open issues, open pull requests, contributors, file counts and commit history information. I first apply standard data mining techniques (exploratory analysis, clustering and decision trees) to obtain an initial layer of knowledge about how repository characteristics relate to popularity and maintenance activity. The resulting many‑valued data then serves as input for a ToscanaJ system, where I design conceptual scales for popularity (stars, forks, watchers), activity (open issues, open pull requests, contributors) and technology (based on repository language information) and explore the induced concept lattices. Building on this context, I perform attribute exploration on software‑quality related attributes with input from software engineering experts, and derive a triadic context describing repositories, technologies and time periods. Finally, I apply Temporal Concept Analysis to investigate life tracks of selected repositories using commit and activity history, and write a short report on applications of Formal Concept Analysis in software engineering, thereby addressing all tasks specified in the project description.
+Final-assignment.pdf
+kaggle
+
+========== CELL 3 (code) ==========
+import kagglehub
+
+# Download latest version
+path = kagglehub.dataset_download("isaacoresanya/github-repository-metadata")
+
+print("Path to dataset files:", path)
+
+========== CELL 4 (code) ==========
+import pandas as pd
+
+# 1. Load data
+path = "/root/.cache/kagglehub/datasets/isaacoresanya/github-repository-metadata/versions/1/GitHub_repo_metadata.csv"  # adjust if needed
+df = pd.read_csv(path)
+
+# 2. Quick look
+print(df.shape)
+print(df.head())
+print(df.columns)
+
+# 3. Info and basic stats
+df.info()
+desc_num = df.describe().T
+desc_cat = df.describe(include="object").T
+
+desc_num.head(), desc_cat.head()
+
+========== CELL 5 (code) ==========
+import pandas as pd
+import numpy as np
+
+
+df = pd.read_csv(path)
+
+# Core columns for analysis
+id_cols = ["repo_name", "owner", "github_url"]
+popularity_cols = ["stars", "forks", "watchers"]
+activity_cols = ["open_issues_count", "open_pulls_count_page1",
+                 "contributors_count_page1", "release_count_page1"]
+quality_cols = ["community_health_percentage", "workflow_count", "readme_size_bytes"]
+size_cols = ["file_count"]
+tech_cols = ["language", "languages_breakdown"]
+time_cols = ["created_at", "updated_at", "pushed_at"]
+
+all_cols = id_cols + popularity_cols + activity_cols + quality_cols + size_cols + tech_cols + time_cols
+df_core = df[all_cols].copy()
+
+# Handle numeric NAs (only readme_size_bytes has NAs in your info)
+num_cols = popularity_cols + activity_cols + quality_cols + size_cols
+df_core[num_cols] = df_core[num_cols].fillna(0)
+
+# Parse dates
+for col in time_cols:
+    df_core[col] = pd.to_datetime(df_core[col], errors="coerce")
+
+# Extract creation year
+df_core["creation_year"] = df_core["created_at"].dt.year
+
+df_core.head(), df_core.info()
+
+========== CELL 6 (code) ==========
+from sklearn.preprocessing import StandardScaler
+
+feature_cols = num_cols  # numeric features defined above
+
+X = df_core[feature_cols].copy()
+
+# Optional: log-transform heavily skewed counts
+for col in ["stars", "forks", "watchers",
+            "open_issues_count", "open_pulls_count_page1",
+            "contributors_count_page1", "release_count_page1",
+            "file_count"]:
+    if col in X.columns:
+        X[f"log_{col}"] = np.log1p(X[col])
+
+scaler = StandardScaler()
+X_scaled = scaler.fit_transform(X)
+
+X_scaled.shape
+
+========== CELL 7 (code) ==========
+from sklearn.cluster import KMeans
+from sklearn.tree import DecisionTreeClassifier, export_text
+
+# K-means clustering
+k = 4
+kmeans = KMeans(n_clusters=k, random_state=0, n_init="auto")
+cluster_labels = kmeans.fit_predict(X_scaled)
+df_core["cluster"] = cluster_labels
+
+cluster_profile = df_core.groupby("cluster")[feature_cols].mean()
+print(cluster_profile)
+
+# Popularity label (binary target)
+stars_col = "stars"
+threshold = df_core[stars_col].quantile(0.75)  # top 25% as "popular"
+df_core["popular"] = (df_core[stars_col] >= threshold).astype(int)
+
+# Decision tree
+tree = DecisionTreeClassifier(max_depth=4, min_samples_leaf=50, random_state=0)
+tree.fit(X, df_core["popular"])
+
+print(export_text(tree, feature_names=list(X.columns)))
+
+========== CELL 8 (markdown) ==========
+# Step 1
+
+========== CELL 9 (markdown) ==========
+The dataset used in this project is the “GitHub Repository Metadata” dataset from Kaggle, which provides metadata for over 14,000 public GitHub repositories, one row per repository. Each row includes identification fields (repo_name, owner, github_url), popularity metrics (stars, forks, watchers), activity metrics (open_issues_count, open_pulls_count_page1, contributors_count_page1, release_count_page1), quality and process measures (has_readme, community_health_percentage, workflow_count, readme_size_bytes), repository size (file_count), technology (language, languages_breakdown) and temporal metadata (created_at, updated_at, pushed_at). After initial filtering, the working table contains 14,644 repositories and 20 columns suitable for further data mining and FCA‑based analysis.
+kaggle
+
+========== CELL 10 (code) ==========
+import pandas as pd
+import numpy as np
+
+from sklearn.preprocessing import StandardScaler
+from sklearn.cluster import KMeans
+from sklearn.tree import DecisionTreeClassifier, export_text
+from sklearn.model_selection import train_test_split
+
+========== CELL 11 (code) ==========
+# Load data
+path = "/root/.cache/kagglehub/datasets/isaacoresanya/github-repository-metadata/versions/1/GitHub_repo_metadata.csv"  # adjust as needed
+df = pd.read_csv(path)
+
+print(df.shape)
+df.head()
+
+========== CELL 12 (code) ==========
+# Core columns
+id_cols = ["repo_name", "owner", "github_url"]
+
+popularity_cols = ["stars", "forks", "watchers"]
+activity_cols   = ["open_issues_count", "open_pulls_count_page1",
+                   "contributors_count_page1", "release_count_page1"]
+quality_cols    = ["community_health_percentage", "workflow_count", "readme_size_bytes"]
+size_cols       = ["file_count"]
+tech_cols       = ["language", "languages_breakdown"]
+time_cols       = ["created_at", "updated_at", "pushed_at"]
+
+all_cols = id_cols + popularity_cols + activity_cols + quality_cols + size_cols + tech_cols + time_cols
+df_core = df[all_cols].copy()
+
+# Fill numeric NAs (only readme_size_bytes should have NaNs)
+num_cols = popularity_cols + activity_cols + quality_cols + size_cols
+df_core[num_cols] = df_core[num_cols].fillna(0)
+
+# Parse dates and extract creation_year
+for col in time_cols:
+    df_core[col] = pd.to_datetime(df_core[col], errors="coerce")
+
+df_core["creation_year"] = df_core["created_at"].dt.year
+
+df_core.info()
+df_core.head()
+
+========== CELL 13 (code) ==========
+# Missingness
+na_ratio = df_core.isna().mean().sort_values(ascending=False)
+print("NA ratios:\n", na_ratio.head(20))
+
+# Numeric distribution summary
+desc_num = df_core[num_cols].describe().T
+print(desc_num)
+
+# Correlations among numeric metrics
+corr = df_core[num_cols].corr()
+corr
+
+========== CELL 14 (code) ==========
+# Base numeric features
+feature_cols = num_cols.copy()
+
+X_raw = df_core[feature_cols].copy()
+
+# Log-transform heavy-tailed counts
+log_cols = ["stars", "forks", "watchers",
+            "open_issues_count", "open_pulls_count_page1",
+            "contributors_count_page1", "release_count_page1",
+            "file_count"]
+
+for col in log_cols:
+    if col in X_raw.columns:
+        X_raw[f"log_{col}"] = np.log1p(X_raw[col])
+
+X_raw.head()
+
+========== CELL 15 (code) ==========
+scaler = StandardScaler()
+X_scaled = scaler.fit_transform(X_raw)
+
+X_scaled.shape
+
+========== CELL 16 (code) ==========
+k = 4
+kmeans = KMeans(n_clusters=k, random_state=0, n_init="auto")
+cluster_labels = kmeans.fit_predict(X_scaled)
+
+df_core["cluster"] = cluster_labels
+
+# Cluster sizes
+print(df_core["cluster"].value_counts().sort_index())
+
+# Cluster numeric profiles
+cluster_profile = df_core.groupby("cluster")[feature_cols].mean()
+cluster_profile
+
+========== CELL 17 (code) ==========
+pop_threshold = 10  # or 20, etc.
+df_core["popular"] = (df_core["stars"] >= pop_threshold).astype(int)
+
+========== CELL 18 (code) ==========
+y = df_core["popular"]
+X_dt = X_raw.copy()  # use the same feature set as clustering, but non-scaled is OK for trees
+
+X_train, X_test, y_train, y_test = train_test_split(
+    X_dt, y, test_size=0.2, random_state=0, stratify=y
+)
+
+tree = DecisionTreeClassifier(
+    max_depth=5,
+    min_samples_leaf=50,
+    random_state=0
+)
+tree.fit(X_train, y_train)
+
+print("Train accuracy:", tree.score(X_train, y_train))
+print("Test accuracy:", tree.score(X_test, y_test))
+
+print(export_text(tree, feature_names=list(X_dt.columns)))
+
+========== CELL 19 (code) ==========
+pop_threshold = 50
+y = (df_core["stars"] >= pop_threshold).astype(int)
+
+# Features without raw stars (but can keep log_stars if you want)
+feature_cols_no_stars = [c for c in X_raw.columns if c not in ["stars", "log_stars"]]
+
+X_dt = X_raw[feature_cols_no_stars].copy()
+
+X_train, X_test, y_train, y_test = train_test_split(
+    X_dt, y, test_size=0.2, random_state=0, stratify=y
+)
+
+tree = DecisionTreeClassifier(max_depth=5, min_samples_leaf=50, random_state=0)
+tree.fit(X_train, y_train)
+
+print(export_text(tree, feature_names=list(X_dt.columns)))
+print("Train accuracy:", tree.score(X_train, y_train))
+print("Test accuracy:", tree.score(X_test, y_test))
+
+========== CELL 20 (markdown) ==========
+# Step 2
+
+========== CELL 21 (markdown) ==========
+1. Choose the many-valued attributes (objects × attributes)
+
+- Objects = repositories, identified by `repo_name` (and optionally `owner`).
+
+- From `df_core` select:
+
+  Identification:
+  - `repo_name`, `owner` (for reference, not scaled).
+
+  Popularity:
+  - `stars`, `forks`, `watchers`.
+
+  Activity:
+  - `open_issues_count`
+  - `open_pulls_count_page1`
+  - `contributors_count_page1`
+  - `release_count_page1`
+
+  Quality / process:
+  - `community_health_percentage`
+  - `workflow_count`
+  - `readme_size_bytes`
+
+  Size:
+  - `file_count`
+
+  Technology:
+  - `language` (used to derive a “language family” attribute).
+
+  Temporal:
+  - `creation_year`
+
+- This yields a many-valued context with:
+  - 1 object identifier
+  - ≈11 numeric attributes
+  - 2 categorical attributes
+  - 1 temporal attribute
+
+- In ToscanaJ terms: this is the many-valued context; each of these attributes will receive a conceptual scale.
+
+========== CELL 22 (code) ==========
+import numpy as np
+
+mv = df_core.copy()
+
+# Stars: very_low, low, medium, high, very_high
+stars_bins = [ -0.1, 0, 5, 20, 100, mv["stars"].max() ]
+stars_labels = ["0", "1-5", "6-20", "21-100", ">100"]
+mv["stars_band"] = pd.cut(mv["stars"], bins=stars_bins, labels=stars_labels)
+
+# Forks: use the 12.5 fork threshold from the tree
+forks_bins = [ -0.1, 0, 2, 12, mv["forks"].max() ]
+forks_labels = ["0", "1-2", "3-12", ">12"]
+mv["forks_band"] = pd.cut(mv["forks"], bins=forks_bins, labels=forks_labels)
+
+# Watchers: very small range, but still band
+watchers_bins = [ -0.1, 0, 1, 3, mv["watchers"].max() ]
+watchers_labels = ["0", "1", "2-3", ">3"]
+mv["watchers_band"] = pd.cut(mv["watchers"], bins=watchers_bins, labels=watchers_labels)
+
+# Issues
+issues_bins = [ -0.1, 0, 1, 10, mv["open_issues_count"].max() ]
+issues_labels = ["0", "1", "2-10", ">10"]
+mv["issues_band"] = pd.cut(mv["open_issues_count"], bins=issues_bins, labels=issues_labels)
+
+# Contributors
+contrib_bins = [ -0.1, 1, 3, 10, mv["contributors_count_page1"].max() ]
+contrib_labels = ["1", "2-3", "4-10", ">10"]
+mv["contributors_band"] = pd.cut(mv["contributors_count_page1"], bins=contrib_bins, labels=contrib_labels)
+
+# Releases
+rel_bins = [ -0.1, 0, 1, mv["release_count_page1"].max() ]
+rel_labels = ["0", "1", ">1"]
+mv["releases_band"] = pd.cut(mv["release_count_page1"], bins=rel_bins, labels=rel_labels)
+
+# Community health percentage
+health_bins = [ -0.1, 0, 25, 50, 100 ]
+health_labels = ["0", "1-25", "26-50", ">50"]
+mv["health_band"] = pd.cut(mv["community_health_percentage"], bins=health_bins, labels=health_labels)
+
+# Workflow count
+wf_bins = [ -0.1, 0, 1, mv["workflow_count"].max() ]
+wf_labels = ["0", "1", ">1"]
+mv["workflow_band"] = pd.cut(mv["workflow_count"], bins=wf_bins, labels=wf_labels)
+
+# Readme size (bytes)
+readme_bins = [ -0.1, 0, 500, 2000, mv["readme_size_bytes"].max() ]
+readme_labels = ["0", "1-500", "501-2000", ">2000"]
+mv["readme_band"] = pd.cut(mv["readme_size_bytes"], bins=readme_bins, labels=readme_labels)
+
+# File count
+file_bins = [ -0.1, 3, 10, 30, mv["file_count"].max() ]
+file_labels = ["1-3", "4-10", "11-30", ">30"]
+mv["file_band"] = pd.cut(mv["file_count"], bins=file_bins, labels=file_labels)
+
+========== CELL 23 (code) ==========
+def language_family(lang: str) -> str:
+    if pd.isna(lang):
+        return "Unknown"
+    lang = str(lang).lower()
+    if lang in ["python", "ruby", "perl", "lua"]:
+        return "Scripting"
+    if lang in ["c", "c++", "rust"]:
+        return "Systems"
+    if lang in ["java", "kotlin", "scala"]:
+        return "JVM"
+    if lang in ["javascript", "typescript"]:
+        return "Web-Frontend"
+    if lang in ["go"]:
+        return "Go"
+    if lang in ["php"]:
+        return "PHP"
+    if lang in ["r", "julia"]:
+        return "Data-Science"
+    return "Other"
+
+mv["language_family"] = mv["language"].apply(language_family)
+mv["language_family"].value_counts()
+
+========== CELL 24 (code) ==========
+year_bins = [0, 2015, 2020, 2023, mv["creation_year"].max()]
+year_labels = ["<=2015", "2016-2019", "2020-2022", ">=2023"]
+mv["creation_band"] = pd.cut(mv["creation_year"], bins=year_bins, labels=year_labels)
+
+mv["creation_band"].value_counts().sort_index()
+
+========== CELL 25 (code) ==========
+mv_context = df_core[[
+    "repo_name",
+    "stars", "forks", "watchers",
+    "open_issues_count", "open_pulls_count_page1", "contributors_count_page1", "release_count_page1",
+    "community_health_percentage", "workflow_count", "readme_size_bytes",
+    "file_count",
+    "language",
+    "creation_year"
+]].copy()
+
+# Subsample for ToscanaJ, e.g. 2000 repos
+mv_context_sample = mv_context.sample(n=2000, random_state=0)
+
+mv_context_sample.to_csv("github_mv_context_sample.csv", index=False)
+
+========== CELL 26 (code) ==========
+"""
+Step 2 – ToscanaJ many-valued context + binary (scaled) context
+Dataset: GitHub Repository Metadata (Kaggle isaacoresanya/github-repository-metadata)
+
+Run this in Colab after Step 0/1.  It will produce:
+  - github_mv_context_sample.csv   (many-valued context, 200 objects)
+  - github_binary_context.csv      (fully scaled binary context for ToscanaJ / concept lattice)
+  - github_toscanaj_scales.txt     (human-readable scale descriptions for the report)
+"""
+
+import pandas as pd
+import numpy as np
+import re
+
+# ──────────────────────────────────────────────
+# 1. Load data  (adjust path as needed)
+# ──────────────────────────────────────────────
+# In Colab after kagglehub.dataset_download():
+# path = "/root/.cache/kagglehub/datasets/isaacoresanya/github-repository-metadata/versions/1/GitHub_repo_metadata.csv"
+# For local testing, put the CSV next to this script and use:
+path = "/root/.cache/kagglehub/datasets/isaacoresanya/github-repository-metadata/versions/1/GitHub_repo_metadata.csv"
+
+df = pd.read_csv(path)
+
+# ──────────────────────────────────────────────
+# 2. Preprocessing
+# ──────────────────────────────────────────────
+
+# Parse commit count from strings like "3 commits"
+def parse_commits(s):
+    if pd.isna(s):
+        return np.nan
+    m = re.search(r"(\d+)", str(s))
+    return int(m.group(1)) if m else np.nan
+
+df["commit_count"] = df["commit_count_display"].apply(parse_commits)
+df["creation_year"] = pd.to_datetime(df["created_at"], errors="coerce").dt.year
+
+# Drop rows missing critical columns
+df_core = df.dropna(subset=["stars", "forks", "language"]).copy()
+
+# ──────────────────────────────────────────────
+# 3. Select 13 many-valued attributes + object id
+# ──────────────────────────────────────────────
+MV_COLS = [
+    "repo_name",
+    "stars",
+    "forks",
+    "watchers",
+    "open_issues_count",
+    "open_pulls_count_page1",
+    "contributors_count_page1",
+    "release_count_page1",
+    "community_health_percentage",
+    "workflow_count",
+    "readme_size_bytes",
+    "file_count",
+    "language",
+    "creation_year",
+]
+
+mv = df_core[MV_COLS].copy()
+mv["readme_size_bytes"] = mv["readme_size_bytes"].fillna(0)
+
+# Sample 200 objects – small enough for ToscanaJ to render nicely
+mv_sample = mv.sample(n=min(200, len(mv)), random_state=42).reset_index(drop=True)
+mv_sample.to_csv("github_mv_context_sample.csv", index=False)
+print(f"Many-valued context saved: {mv_sample.shape}")
+
+# ──────────────────────────────────────────────
+# 4. Conceptual scales → binary attributes
+# ──────────────────────────────────────────────
+# Each scale produces several binary columns that together encode the attribute.
+# Naming convention:  <attribute>_<scale_value>
+
+bin_df = pd.DataFrame()
+bin_df["repo_name"] = mv_sample["repo_name"]
+
+# ── SCALE 1: Stars  (ordinal, 4 levels – very skewed distribution)
+#   0         → "zero stars"
+#   1-9       → "low"       (long tail of personal projects)
+#   10-99     → "medium"    (noticed projects)
+#   ≥100      → "high"      (popular projects)
+bin_df["stars_zero"]   = (mv_sample["stars"] == 0).astype(int)
+bin_df["stars_low"]    = ((mv_sample["stars"] >= 1)   & (mv_sample["stars"] <= 9)).astype(int)
+bin_df["stars_medium"] = ((mv_sample["stars"] >= 10)  & (mv_sample["stars"] <= 99)).astype(int)
+bin_df["stars_high"]   = (mv_sample["stars"] >= 100).astype(int)
+
+# ── SCALE 2: Forks  (ordinal, 4 levels)
+#   0         → "no forks"
+#   1-4       → "few forks"
+#   5-49      → "some forks"
+#   ≥50       → "many forks"
+bin_df["forks_none"]   = (mv_sample["forks"] == 0).astype(int)
+bin_df["forks_few"]    = ((mv_sample["forks"] >= 1)  & (mv_sample["forks"] <= 4)).astype(int)
+bin_df["forks_some"]   = ((mv_sample["forks"] >= 5)  & (mv_sample["forks"] <= 49)).astype(int)
+bin_df["forks_many"]   = (mv_sample["forks"] >= 50).astype(int)
+
+# ── SCALE 3: Watchers (ordinal, 3 levels)
+#   1         → "solo"   (just the owner)
+#   2-5       → "small"
+#   >5        → "notable"
+bin_df["watchers_solo"]    = (mv_sample["watchers"] <= 1).astype(int)
+bin_df["watchers_small"]   = ((mv_sample["watchers"] >= 2) & (mv_sample["watchers"] <= 5)).astype(int)
+bin_df["watchers_notable"] = (mv_sample["watchers"] > 5).astype(int)
+
+# ── SCALE 4: Open Issues (ordinal, 3 levels)
+#   0         → "none"
+#   1-9       → "few"
+#   ≥10       → "many"
+bin_df["issues_none"] = (mv_sample["open_issues_count"] == 0).astype(int)
+bin_df["issues_few"]  = ((mv_sample["open_issues_count"] >= 1) & (mv_sample["open_issues_count"] <= 9)).astype(int)
+bin_df["issues_many"] = (mv_sample["open_issues_count"] >= 10).astype(int)
+
+# ── SCALE 5: Open Pull Requests (nominal/binary – most repos have 0 or 1)
+#   0         → "no_open_pr"
+#   ≥1        → "has_open_pr"
+bin_df["pr_none"] = (mv_sample["open_pulls_count_page1"] == 0).astype(int)
+bin_df["pr_open"] = (mv_sample["open_pulls_count_page1"] >= 1).astype(int)
+
+# ── SCALE 6: Contributors (ordinal, 3 levels)
+#   1         → "solo"
+#   2-5       → "small_team"
+#   >5        → "larger_team"
+bin_df["contrib_solo"]        = (mv_sample["contributors_count_page1"] == 1).astype(int)
+bin_df["contrib_small_team"]  = ((mv_sample["contributors_count_page1"] >= 2) & (mv_sample["contributors_count_page1"] <= 5)).astype(int)
+bin_df["contrib_larger_team"] = (mv_sample["contributors_count_page1"] > 5).astype(int)
+
+# ── SCALE 7: Releases (ordinal, 3 levels)
+#   0         → "no_releases"
+#   1-4       → "few_releases"
+#   ≥5        → "many_releases"
+bin_df["releases_none"] = (mv_sample["release_count_page1"] == 0).astype(int)
+bin_df["releases_few"]  = ((mv_sample["release_count_page1"] >= 1) & (mv_sample["release_count_page1"] <= 4)).astype(int)
+bin_df["releases_many"] = (mv_sample["release_count_page1"] >= 5).astype(int)
+
+# ── SCALE 8: Community Health % (ordinal, 3 levels)
+#   0-28      → "low_health"   (28 is the default minimal score)
+#   29-79     → "moderate"
+#   80-100    → "high_health"
+bin_df["health_low"]      = (mv_sample["community_health_percentage"] <= 28).astype(int)
+bin_df["health_moderate"] = ((mv_sample["community_health_percentage"] >= 29) & (mv_sample["community_health_percentage"] <= 79)).astype(int)
+bin_df["health_high"]     = (mv_sample["community_health_percentage"] >= 80).astype(int)
+
+# ── SCALE 9: CI/CD Workflows (nominal/binary)
+#   0         → "no_ci"
+#   ≥1        → "has_ci"
+bin_df["ci_none"] = (mv_sample["workflow_count"] == 0).astype(int)
+bin_df["ci_has"]  = (mv_sample["workflow_count"] >= 1).astype(int)
+
+# ── SCALE 10: README size (ordinal, 3 levels)
+#   0         → "no_readme"
+#   1-999     → "short_readme"
+#   ≥1000     → "full_readme"
+bin_df["readme_none"]  = (mv_sample["readme_size_bytes"] == 0).astype(int)
+bin_df["readme_short"] = ((mv_sample["readme_size_bytes"] > 0) & (mv_sample["readme_size_bytes"] < 1000)).astype(int)
+bin_df["readme_full"]  = (mv_sample["readme_size_bytes"] >= 1000).astype(int)
+
+# ── SCALE 11: File Count (ordinal, 3 levels)
+#   1-5       → "tiny"
+#   6-20      → "small"
+#   >20       → "large"
+bin_df["files_tiny"]  = (mv_sample["file_count"] <= 5).astype(int)
+bin_df["files_small"] = ((mv_sample["file_count"] >= 6) & (mv_sample["file_count"] <= 20)).astype(int)
+bin_df["files_large"] = (mv_sample["file_count"] > 20).astype(int)
+
+# ── SCALE 12: Language (nominal – top languages as individual attributes)
+TOP_LANGS = ["Python", "Jupyter Notebook", "R", "JavaScript", "HTML"]
+for lang in TOP_LANGS:
+    col = "lang_" + lang.replace(" ", "_").replace("/", "_")
+    bin_df[col] = (mv_sample["language"] == lang).astype(int)
+bin_df["lang_other"] = (~mv_sample["language"].isin(TOP_LANGS)).astype(int)
+
+# ── SCALE 13: Creation Year (ordinal era bands)
+#   <=2015    → "early"
+#   2016-2019 → "mid"
+#   2020-2022 → "recent"
+#   >=2023    → "new"
+bin_df["era_early"]  = (mv_sample["creation_year"] <= 2015).astype(int)
+bin_df["era_mid"]    = ((mv_sample["creation_year"] >= 2016) & (mv_sample["creation_year"] <= 2019)).astype(int)
+bin_df["era_recent"] = ((mv_sample["creation_year"] >= 2020) & (mv_sample["creation_year"] <= 2022)).astype(int)
+bin_df["era_new"]    = (mv_sample["creation_year"] >= 2023).astype(int)
+
+# ──────────────────────────────────────────────
+# 5. Save binary (scaled) context
+# ──────────────────────────────────────────────
+bin_df.to_csv("github_binary_context.csv", index=False)
+print(f"Binary context saved: {bin_df.shape}")
+print(f"Columns: {list(bin_df.columns)}")
+
+# ──────────────────────────────────────────────
+# 6. Quick sanity check: how many 1s per column?
+# ──────────────────────────────────────────────
+coverage = bin_df.drop(columns=["repo_name"]).sum().sort_values(ascending=False)
+print("\nObjects per binary attribute (top 20):")
+print(coverage.head(20))
+
+# ──────────────────────────────────────────────
+# 7. Print scale documentation for the report
+# ──────────────────────────────────────────────
+SCALE_DOC = """
+=============================================================
+CONCEPTUAL SCALES – GitHub Repository Metadata (ToscanaJ)
+=============================================================
+
+Attribute 1: stars  [ORDINAL scale – 4 values]
+  stars_zero   : stars == 0          (personal/homework repos)
+  stars_low    : 1 ≤ stars ≤ 9      (small known repos)
+  stars_medium : 10 ≤ stars ≤ 99    (noticed community projects)
+  stars_high   : stars ≥ 100        (popular / widely used)
+  Rationale: distribution is heavily right-skewed (median=0, max=6173).
+             Thresholds align with GitHub "discovery" tiers.
+
+Attribute 2: forks  [ORDINAL scale – 4 values]
+  forks_none : forks == 0
+  forks_few  : 1–4 forks
+  forks_some : 5–49 forks
+  forks_many : ≥ 50 forks
+  Rationale: mirrors stars skew; forks signal active reuse.
+
+Attribute 3: watchers  [ORDINAL scale – 3 values]
+  watchers_solo    : ≤ 1  (owner only)
+  watchers_small   : 2–5
+  watchers_notable : > 5
+  Rationale: watchers default to 1 (repo owner); > 5 indicates genuine interest.
+
+Attribute 4: open_issues_count  [ORDINAL scale – 3 values]
+  issues_none : 0
+  issues_few  : 1–9
+  issues_many : ≥ 10
+  Rationale: many repos have 0 issues; 10+ signals active user base.
+
+Attribute 5: open_pulls_count  [NOMINAL/BINARY scale]
+  pr_none : 0 open PRs   (no collaborative activity visible)
+  pr_open : ≥ 1 open PRs (collaboration in progress)
+
+Attribute 6: contributors  [ORDINAL scale – 3 values]
+  contrib_solo        : 1 contributor
+  contrib_small_team  : 2–5 contributors
+  contrib_larger_team : > 5 contributors
+  Rationale: distinguishes solo work from team projects.
+
+Attribute 7: releases  [ORDINAL scale – 3 values]
+  releases_none : 0 releases  (no versioned deliverables)
+  releases_few  : 1–4 releases
+  releases_many : ≥ 5 releases
+  Rationale: releases reflect software maturity and maintenance discipline.
+
+Attribute 8: community_health_percentage  [ORDINAL scale – 3 values]
+  health_low      : 0–28%   (28 is minimal default score on GitHub)
+  health_moderate : 29–79%
+  health_high     : 80–100%
+  Rationale: GitHub computes this from docs like CONTRIBUTING, CODE_OF_CONDUCT, etc.
+
+Attribute 9: workflow_count  [NOMINAL/BINARY scale]
+  ci_none : 0 workflows  (no CI/CD)
+  ci_has  : ≥ 1 workflow (automated testing / deployment present)
+
+Attribute 10: readme_size_bytes  [ORDINAL scale – 3 values]
+  readme_none  : 0 bytes  (no README)
+  readme_short : 1–999 bytes
+  readme_full  : ≥ 1000 bytes (substantive documentation)
+  Rationale: README quality is a proxy for documentation effort.
+
+Attribute 11: file_count  [ORDINAL scale – 3 values]
+  files_tiny  : 1–5 files   (minimal project)
+  files_small : 6–20 files  (typical project)
+  files_large : > 20 files  (larger codebase)
+
+Attribute 12: language  [NOMINAL scale]
+  lang_Python, lang_Jupyter_Notebook, lang_R, lang_JavaScript, lang_HTML, lang_other
+  Rationale: dataset is heavily Python/Jupyter; these are the meaningful distinctions
+             for a data-science focused collection.
+
+Attribute 13: creation_year  [ORDINAL era scale]
+  era_early  : ≤ 2015   (legacy)
+  era_mid    : 2016-2019 (pre-pandemic growth)
+  era_recent : 2020-2022 (pandemic-era DS boom)
+  era_new    : ≥ 2023   (newest cohort)
+=============================================================
+"""
+print(SCALE_DOC)
+
+with open("github_toscanaj_scales.txt", "w") as f:
+    f.write(SCALE_DOC)
+
+print("Scale documentation saved to github_toscanaj_scales.txt")
+
+========== CELL 27 (markdown) ==========
+# Step 4
+
+========== CELL 28 (code) ==========
+import pandas as pd
+import numpy as np
+
+# --------------------------------------------------
+# STEP 4.1 — DEFINE THE TRIADIC CONTEXT (O, A, C)
+# --------------------------------------------------
+# Assumes df_core already exists from previous steps.
+# Expected columns in df_core:
+# repo_name, owner, github_url,
+# stars, forks, watchers,
+# open_issues_count, open_pulls_count_page1,
+# contributors_count_page1, release_count_page1,
+# community_health_percentage, workflow_count,
+# readme_size_bytes, file_count,
+# language, created_at, updated_at, pushed_at, creation_year
+
+# -----------------------------
+# 1. Start from the main dataset
+# -----------------------------
+df_t = df_core.copy()
+
+# Optional: keep only rows with valid creation_year
+df_t = df_t[df_t["creation_year"].notna()].copy()
+
+# Optional: sample a manageable subset of repositories
+# You can change 500 to 300, 400, etc.
+sample_size = 500
+if len(df_t) > sample_size:
+    df_t = df_t.sample(n=sample_size, random_state=0).copy()
+
+print("Triadic working sample shape:", df_t.shape)
+
+# ---------------------------------------
+# 2. Define Conditions C = creation bands
+# ---------------------------------------
+# Conditions:
+# <=2015, 2016-2019, 2020-2021, >=2022
+
+max_year = int(df_t["creation_year"].max())
+
+year_bins = [0, 2015, 2019, 2021, max_year]
+year_labels = ["<=2015", "2016-2019", "2020-2021", ">=2022"]
+
+# To make pd.cut work cleanly, ensure last bin upper bound is large enough
+if max_year <= 2021:
+    year_bins = [0, 2015, 2019, 2021, 2100]
+
+df_t["creation_band"] = pd.cut(
+    df_t["creation_year"],
+    bins=year_bins,
+    labels=year_labels,
+    include_lowest=True
+)
+
+print("\nCondition counts:")
+print(df_t["creation_band"].value_counts(dropna=False).sort_index())
+
+# ---------------------------------------------
+# 3. Define Attributes A = binary repo features
+# ---------------------------------------------
+# You can adjust thresholds later if needed.
+
+df_t["stars_high"] = (df_t["stars"] >= 50).astype(int)
+df_t["forks_many"] = (df_t["forks"] > 12).astype(int)
+df_t["contributors_multi"] = (df_t["contributors_count_page1"] >= 3).astype(int)
+df_t["files_large"] = (df_t["file_count"] >= 30).astype(int)
+df_t["health_good"] = (df_t["community_health_percentage"] >= 50).astype(int)
+df_t["python_project"] = (df_t["language"].fillna("") == "Python").astype(int)
+
+attr_cols = [
+    "stars_high",
+    "forks_many",
+    "contributors_multi",
+    "files_large",
+    "health_good",
+    "python_project"
+]
+
+cond_col = "creation_band"
+
+print("\nAttribute prevalence (overall):")
+print((df_t[attr_cols].mean() * 100).round(2).sort_values(ascending=False))
+
+# ------------------------------------------------------
+# 4. Define Objects O = repository identifiers / objects
+# ------------------------------------------------------
+# Use a stable object id for clarity in triadic outputs.
+# If repo_name duplicates exist, combine owner + repo_name.
+
+df_t["object_id"] = df_t["owner"].astype(str) + "/" + df_t["repo_name"].astype(str)
+
+print("\nExample objects:")
+print(df_t["object_id"].head())
+
+# -------------------------------------------------------
+# 5. Build the explicit triadic incidence relation Y
+# -------------------------------------------------------
+# A triple (o, a, c) exists iff:
+# - repo o belongs to condition c
+# - attribute a is true for repo o
+
+triples = []
+
+for _, row in df_t.iterrows():
+    o = row["object_id"]
+    c = row[cond_col]
+
+    if pd.isna(c):
+        continue
+
+    for a in attr_cols:
+        if row[a] == 1:
+            triples.append((o, a, str(c)))
+
+triadic_df = pd.DataFrame(triples, columns=["object", "attribute", "condition"])
+
+print("\nTriadic incidence table shape:", triadic_df.shape)
+print(triadic_df.head(20))
+
+# -------------------------------------------------------
+# 6. Sanity checks on the triadic context
+# -------------------------------------------------------
+print("\nTriples per condition:")
+print(triadic_df["condition"].value_counts())
+
+print("\nTriples per attribute:")
+print(triadic_df["attribute"].value_counts())
+
+# Number of unique objects per condition
+print("\nUnique objects per condition:")
+print(triadic_df.groupby("condition")["object"].nunique())
+
+# Attribute support by condition
+support_by_condition = (
+    triadic_df.groupby(["condition", "attribute"])["object"]
+    .nunique()
+    .unstack(fill_value=0)
+)
+print("\nAttribute support by condition:")
+print(support_by_condition)
+
+# -------------------------------------------------------
+# 7. Optional: object x attribute matrix per condition
+# -------------------------------------------------------
+# This is useful for the next step when extracting triadic patterns.
+condition_matrices = {}
+
+for c in sorted(df_t[cond_col].dropna().astype(str).unique()):
+    df_c = df_t[df_t[cond_col].astype(str) == c].copy()
+    mat = df_c[["object_id"] + attr_cols].set_index("object_id")
+    condition_matrices[c] = mat
+
+print("\nCondition-specific matrices created for:")
+print(list(condition_matrices.keys()))
+
+# Example: inspect one matrix
+example_condition = list(condition_matrices.keys())[0]
+print(f"\nMatrix for condition {example_condition}:")
+print(condition_matrices[example_condition].head())
+
+# -------------------------------------------------------
+# 8. Optional exports for later use
+# -------------------------------------------------------
+# These files are useful for the next step and for report tables.
+
+triadic_objects = df_t[[
+    "object_id", "repo_name", "owner", "language",
+    "stars", "forks", "contributors_count_page1",
+    "file_count", "community_health_percentage",
+    "creation_year", "creation_band"
+] + attr_cols].copy()
+
+triadic_objects.to_csv("triadic_objects_context.csv", index=False)
+triadic_df.to_csv("triadic_incidence_triples.csv", index=False)
+support_by_condition.to_csv("triadic_attribute_support_by_condition.csv")
+
+print("\nSaved files:")
+print("- triadic_objects_context.csv")
+print("- triadic_incidence_triples.csv")
+print("- triadic_attribute_support_by_condition.csv")
+
+# -------------------------------------------------------
+# 9. Human-readable summary of the triadic context
+# -------------------------------------------------------
+summary = {
+    "num_objects": int(df_t["object_id"].nunique()),
+    "num_attributes": len(attr_cols),
+    "num_conditions": int(df_t["creation_band"].nunique()),
+    "num_triples": int(len(triadic_df)),
+    "attributes": attr_cols,
+    "conditions": sorted(df_t["creation_band"].dropna().astype(str).unique().tolist())
+}
+
+print("\nTriadic context summary:")
+for k, v in summary.items():
+    print(f"{k}: {v}")
+
+========== CELL 29 (code) ==========
+from itertools import combinations
+
+# We already have: df_t, attr_cols, cond_col, condition_matrices
+
+def find_patterns_for_condition(c, min_support=3, max_size=3):
+    """Return attribute combos with at least min_support objects under condition c."""
+    df_c = df_t[df_t[cond_col].astype(str) == c].copy()
+    results = []
+    for r in range(1, max_size + 1):
+        for combo in combinations(attr_cols, r):
+            mask = df_c[list(combo)].all(axis=1)
+            objs = df_c[mask]
+            if len(objs) >= min_support:
+                results.append({
+                    "condition": c,
+                    "attributes": combo,
+                    "support": len(objs),
+                    "objects": objs["object_id"].tolist()
+                })
+    return results
+
+all_patterns = []
+for c in sorted(df_t[cond_col].dropna().astype(str).unique()):
+    patterns_c = find_patterns_for_condition(c, min_support=3, max_size=3)
+    all_patterns.extend(patterns_c)
+
+# Sort patterns by condition then decreasing support, then by size of attribute set
+all_patterns_sorted = sorted(
+    all_patterns,
+    key=lambda d: (d["condition"], -d["support"], -len(d["attributes"]))
+)
+
+# Show top patterns per condition
+print("Top patterns per condition:\n")
+shown_per_condition = {}
+for p in all_patterns_sorted:
+    c = p["condition"]
+    if shown_per_condition.get(c, 0) >= 5:
+        continue
+    print(f"Condition: {c}")
+    print(f"  Attributes: {p['attributes']}")
+    print(f"  Support: {p['support']} objects")
+    print(f"  Example objects: {p['objects'][:5]}")
+    print()
+    shown_per_condition[c] = shown_per_condition.get(c, 0) + 1
+
+========== CELL 30 (markdown) ==========
+Triadic Context Recap
+
+From the implemented code and obtained outputs:
+
+Objects (O): 500 sampled repositories (each identified as owner/repo_name)
+
+Attributes (A):
+
+python_project
+
+contributors_multi (contributors ≥ 3)
+
+files_large (file_count ≥ 30)
+
+Additional attributes (stars_high, forks_many, health_good) were too rare to appear in significant patterns
+
+Conditions (C):
+
+<= 2015
+
+2016–2019
+
+2020–2021
+
+>= 2022
+
+All elements are derived from the Kaggle GitHub metadata dataset.
+
+Representative Triadic Concepts
+
+Concept 1 – Collaborative Older Python Projects (2016–2019)
+
+Condition: 2016–2019
+Attributes: python_project, contributors_multi
+
+Objects (6 repositories):
+
+AgPipeline/template-rgb-plot
+
+lkilcommons/geospacepy-lite
+
+nalssee/feebee
+
+ashutosh2411/projectOrion
+
+hnolCol/instantclue
+
+(+1 more)
+
+Domain statement:
+Under the condition “repositories created between 2016 and 2019”, there exists a triadic concept consisting of Python projects with multiple contributors (≥3), represented by 6 repositories. This suggests that a subset of older data-analysis and exploratory projects were already collaborative.
+
+Formal representation:
+C1 = {2016–2019}
+A1 = {python_project, contributors_multi}
+O1 = {the 6 repositories above}
+
+Concept 2 – Collaborative Recent Python Projects (>= 2022)
+
+Condition: >= 2022
+Attributes: python_project, contributors_multi
+
+Objects (15 repositories):
+
+js-konda/BabyNameExploration
+
+hammer-redhat/eda-server
+
+maryprokh/data_analysis_examples
+
+sadasivamnatanakumar/Exploratory-Data-Analysis
+
+Arcadia-Science/2024-sensory-neuroimaging
+
+(+10 more)
+
+Domain statement:
+Under the condition “repositories created in or after 2022”, there is a triadic concept of Python projects with multiple contributors, containing 15 repositories. This indicates that collaborative Python-based data-analysis projects are more frequent in recent years.
+
+Insight:
+The same attribute pattern appears in both time periods, but with higher support in >= 2022 (15 vs 6 repositories), suggesting a growth trend in collaboration.
+
+Concept 3 – Large Recent Python Projects (>= 2022, Many Files)
+
+Condition: >= 2022
+Attributes: python_project, files_large
+
+Objects (4 repositories):
+
+cspark777/Realtime-Data-analysist-platform
+
+annamariebenzon-27/Python-and-Data-Science-Exercises
+
+vdhuynh/Edabit-Challenges-Python
+
+ElixirNote/elixirext
+
+Domain statement:
+Under the condition “repositories created in or after 2022”, there exists a triadic concept of Python projects with large file counts (≥30 files), represented by 4 repositories. This highlights the emergence of larger Python codebases in recent data-analysis-related projects.
+
+Insight:
+The attribute files_large appears only in the most recent band, indicating that larger-scale repositories are a newer trend in the dataset.
+
+Structuring Step 4 in the Report
+
+Triadic Context Construction
+
+Objects:
+500 sampled GitHub repositories identified by owner/name
+
+Attributes:
+Binary features derived from metadata:
+
+python_project
+
+contributors_multi
+
+files_large
+
+(others with low support)
+
+Conditions:
+Time-based partitions using creation_year:
+
+<= 2015
+
+2016–2019
+
+2020–2021
+
+>= 2022
+
+Incidence Relation:
+A triple (o, a, c) holds if repository o:
+
+belongs to condition c (year band), and
+
+satisfies attribute a
+
+Extracted Triadic Concepts
+
+Concept 1: 2016–2019, Python + multi-contributors (6 objects)
+
+Concept 2: >= 2022, Python + multi-contributors (15 objects)
+
+Concept 3: >= 2022, Python + large file count (4 objects)
+
+“Under Condition C, Pattern P Emerges”
+
+Under 2016–2019, collaborative Python projects appear with moderate support (6 repositories)
+
+Under >= 2022, the same pattern appears with higher support (15 repositories), indicating increased collaboration
+
+Under >= 2022, large Python projects (≥30 files) emerge, while absent in earlier periods, indicating growth in project scale
+
+========== CELL 31 (markdown) ==========
+# Step 5
+
+========== CELL 32 (code) ==========
+import pandas as pd
+import numpy as np
+
+# Start from df_core
+df_temp = df_core.copy()
+
+# 1) Define a reference year from the Kaggle query period.
+# If query_date_range is constant like "2021-01-01..2021-03-31", we can just use 2021.
+ref_year = 2021
+
+# Compute approximate age in years at reference time
+df_temp["age_years"] = ref_year - df_temp["creation_year"]
+
+# Drop entries with missing age
+df_temp = df_temp[df_temp["age_years"].notna()].copy()
+
+# Optional: sample a manageable set of repos
+df_temp = df_temp.sample(n=200, random_state=1)  # adjust n if you like
+
+# 2) Define temporal phases (time slices)
+# T0: age <= 1 year
+# T1: 1 < age <= 3 years
+# T2: age > 3 years
+
+def age_phase(age):
+    if age <= 1:
+        return "T0_young"
+    elif age <= 3:
+        return "T1_mid"
+    else:
+        return "T2_old"
+
+df_temp["phase"] = df_temp["age_years"].apply(age_phase)
+
+# Object id
+df_temp["object_id"] = df_temp["owner"].astype(str) + "/" + df_temp["repo_name"].astype(str)
+
+print("Phase counts:")
+print(df_temp["phase"].value_counts())
+
+========== CELL 33 (code) ==========
+interesting_df = df_temp[
+    (df_temp["many_stars"] == 1) |
+    (df_temp["some_stars"] == 1) |
+    (df_temp["many_forks"] == 1) |
+    (df_temp["multi_contributors"] == 1) |
+    (df_temp["has_issues"] == 1)
+].copy()
+
+print("Interesting repos with some non-trivial attributes:", interesting_df.shape)
+interesting_df[["object_id", "age_years", "stars", "forks",
+                "open_issues_count", "contributors_count_page1"]].head(20)
+
+========== CELL 34 (code) ==========
+phases = ["T0_young", "T1_mid", "T2_old"]
+
+temporal_triples_int = []
+
+for _, row in interesting_df.iterrows():
+    o = row["object_id"]
+    age = row["age_years"]
+    for phase in phases:
+        if phase == "T0_young" and age >= 0:
+            active = True
+        elif phase == "T1_mid" and age > 1:
+            active = True
+        elif phase == "T2_old" and age > 3:
+            active = True
+        else:
+            active = False
+
+        if not active:
+            continue
+
+        for a in attr_phase_cols:
+            if row[a] == 1:
+                temporal_triples_int.append((o, phase, a))
+
+temporal_int_df = pd.DataFrame(temporal_triples_int,
+                               columns=["object", "time", "attribute"])
+
+print("Temporal triples (interesting repos):", temporal_int_df.shape)
+print(temporal_int_df.head())
+print("\nTriples per phase:")
+print(temporal_int_df["time"].value_counts())
+
+========== CELL 35 (code) ==========
+life_tracks_int = {}
+
+for o in interesting_df["object_id"].unique():
+    life_tracks_int[o] = {}
+    for phase in phases:
+        attrs = temporal_int_df.loc[
+            (temporal_int_df["object"] == o) & (temporal_int_df["time"] == phase),
+            "attribute"
+        ].unique().tolist()
+        life_tracks_int[o][phase] = sorted(attrs)
+
+# Print a few life tracks that actually change
+for o, track in life_tracks_int.items():
+    seq = [tuple(track[p]) for p in phases]
+    # We want at least one change between phases
+    if len(set(seq)) > 1:
+        print(f"\nObject: {o}")
+        for p in phases:
+            print(f"  {p}: {track[p]}")
+
+========== CELL 36 (markdown) ==========
+## 1. Temporal Context Constructed
+
+**Defined components:**
+- **Objects:** repositories (e.g., `federica-collab/projects`, `soumyasaswata/IPL_Data_Analysis_Django`) from the GitHub metadata dataset.
+- **Time dimension:** three age phases based on approximate age at reference year (2021):
+  - `T0_young`: age ≤ 1 year
+  - `T1_mid`: 1 < age ≤ 3 years
+  - `T2_old`: age > 3 years
+- **Attributes (binary, from metadata):**
+  - `some_stars` (intermediate stars)
+  - `many_forks` (forks > 12)
+  - `has_issues` (open_issues_count > 0)
+  - `multi_contributors` (contributors ≥ 3)
+
+Using these, a temporal conceptual context of triples `(repo, phase, attribute)` was built.
+
+---
+
+## 2. Life Track Examples
+
+Even though attributes do not change across phases for most repos (as the data is a snapshot), some tracks are still interpretable.
+
+### Life Track 1 – Always Under Active Maintenance (Young to Mid)
+**Repository:** `soumyasaswata/IPL_Data_Analysis_Django`
+
+- `T0_young`: `['has_issues']`
+- `T1_mid`: `['has_issues']`
+- `T2_old`: `[]`
+
+**Interpretation:**
+In its **young phase** (age ≤ 1 year), the project already has open issues, indicating that users report problems or enhancements and that there is some form of issue management from the beginning.
+In its **mid phase** (1–3 years), the repository still has open issues, so issue tracking remains a stable characteristic of the project as it matures.
+It does not reach the "old" phase in this sample (age ≤ 3), so the life track is essentially `T0 → T1`, staying inside the `has_issues` concept.
+
+**TCA Statement:**
+The life track of `soumyasaswata/IPL_Data_Analysis_Django` shows that the repository belongs to a concept characterized by active issue tracking in both the young and mid age phases. This suggests that maintenance and user feedback handling are stable features over its life so far, rather than being introduced late or dropping off after initial development.
+
+### Life Track 2 – Popular/Visible From the Start
+**Repositories:** `maladeep/palmerpenguins-streamlit-eda` and `zhangxiaoyu11/OmiEmbed`
+
+**maladeep/palmerpenguins-streamlit-eda:**
+- `T0_young`: `['many_forks', 'some_stars']`
+- `T1_mid`: `[]`
+- `T2_old`: `[]`
+
+**zhangxiaoyu11/OmiEmbed:**
+- `T0_young`: `['has_issues', 'many_forks', 'some_stars']`
+- `T1_mid`: `[]`
+- `T2_old`: `[]`
+
+**Interpretation:**
+Already in the **young phase**, the repository is in a concept combining non-trivial popularity (`some_stars`), significant reuse (`many_forks`), and in the case of OmiEmbed, active issue tracking (`has_issues`).
+Because attributes are constant over age in this simple temporal construction, this shows the project reached a highly visible and reused state relatively early in its life.
+
+**TCA Statement:**
+The life track of `zhangxiaoyu11/OmiEmbed` begins in a concept characterized by non-trivial star counts, many forks, and active issue tracking, meaning that from its young phase this repository is already widely reused and maintained. In contrast to projects that gradually accumulate stars and forks over time, this track indicates an early and strong adoption pattern.
+
+---
+
+## 3. What TCA Reveals Beyond Static FCA
+
+**Static FCA** on the GitHub metadata tells us:
+- Which combinations of attributes co-occur (e.g., “many forks + some stars + has_issues” form a strong concept among certain repositories).
+
+**Temporal Concept Analysis (TCA)** adds:
+- **When** repositories enter such concepts (e.g., some projects begin their life already in a “popular and reused” concept, while others never reach it).
+- **Stability** of properties over time: The `soumyasaswata` repo stays in the `has_issues` concept from young to mid phase, while many other repos never belong to `has_issues` at any phase.
+- **Patterns** of early vs. late maintenance: Life tracks distinguish between projects that have issue tracking from the start and those that would only introduce it later.
+
+**Report Summary:**
+While static FCA on the GitHub metadata identifies concepts such as “popular and widely forked projects with active issue tracking”, Temporal Concept Analysis based on age phases allows us to examine how individual repositories move into and remain in such concepts over their life. In particular, some projects (e.g., `zhangxiaoyu11/OmiEmbed`) already occupy a rich concept involving many forks, some stars, and open issues in their young phase. Meanwhile, others (e.g., `soumyasaswata/IPL_Data_Analysis_Django`) show stable membership in a `has_issues` concept across young and mid phases, suggesting a sustained focus on maintenance even without extreme popularity.
+
+========== CELL 37 (markdown) ==========
+# Step 6
+
+========== CELL 38 (markdown) ==========
+## 6. Application Domain: Static Code Analysis and Design Recovery
+
+### 6.1 Problem Setting
+In software engineering, FCA has been applied to static code analysis and design recovery, where the goal is to reveal structural patterns and hidden dependencies in large codebases. Static analysis tools provide detailed facts such as which classes use which methods or which modules depend on which libraries, but the resulting dependency graphs are often too large and unstructured for humans to interpret directly. FCA is used to organize these low-level facts into a concept lattice, making higher-level structural patterns explicit.
+
+### 6.2 Context Construction and Scaling
+A typical FCA model for static analysis represents program entities (classes, methods, or modules) as objects. The attributes are properties derived from static analysis, such as the presence of particular features or dependencies (e.g., “uses API X”, “imports package Y”, or “calls method m”). Many-valued metrics, such as cyclomatic complexity or the number of dependencies, are scaled into binary attributes using thresholds (e.g., “complexity high”, “dependency count > N”). This results in a formal context that captures which program entities exhibit which properties.
+
+### 6.3 Lattice Analysis and Application
+The resulting concept lattice can be explored to identify clusters of program entities that share specific combinations of properties. Each concept groups a set of entities (extent) with a shared feature set (intent). Developers look for:
+- Concepts that correspond to known design patterns or architectural responsibilities (e.g., groups of classes sharing collaboration roles).
+- Concepts revealing unexpected groupings or undocumented dependencies, such as sets of modules all depending on the same external component.
+- Concepts capturing common error patterns, code smells, or suspicious combinations (e.g., calls to certain security-sensitive APIs without appropriate checks).
+
+### 6.4 Reported Results and Advantages
+Reported advantages of FCA-based approaches in software engineering include:
+- **Interpretability:** FCA provides a hierarchical, explicit structure of concepts that is easier for humans to navigate than raw dependency graphs.
+- **Discovery of Non-Obvious Patterns:** Concepts can reveal unexpected co-occurrences, such as APIs that are always used together or modules forming hidden subsystems.
+- **Quality of Implications:** Implication bases extracted from the lattice capture regularities like “if a class implements interfaces A and B, it also uses library C”. These can represent recurring design choices or highlight anomalous code that violates these regularities, aiding in the prioritization of static analysis warnings.
+
+### 6.5 Connection to the GitHub Metadata Project
+This application domain is directly aligned with my project’s use of FCA on GitHub repository metadata. In my experiments, repositories play the role of program entities, and attributes correspond to popularity, activity, and technology features. While my analysis focuses on repository-level properties rather than intra-code dependencies, the underlying principle remains the same: FCA organizes large, noisy datasets into concept lattices that expose meaningful groupings and implications, thereby supporting informed reasoning about software quality, structure, and lifecycle trends.

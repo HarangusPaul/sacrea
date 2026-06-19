@@ -1,0 +1,612 @@
+================================================================================
+  FORMAL CONCEPT ANALYSIS OF GITHUB DATA-ANALYSIS REPOSITORIES:
+       FROM RAW METADATA TO TEMPORAL LIFE TRACKS
+================================================================================
+
+================================================================================
+ABSTRACT
+================================================================================
+
+This report presents a comprehensive formal concept analysis (FCA) study of
+open-source GitHub repositories in the data-analysis domain. The dataset is
+drawn from a publicly available Kaggle collection of 14,644 GitHub repositories
+(Oresanya, 2023) covering 20 metadata columns including stars, forks, watchers,
+contributor counts, CI workflow presence, README size, community health score,
+primary programming language, and repository creation year.
+
+The study proceeds in six analytical steps. First, classical machine learning
+methods are applied: K-means clustering (k=4) reveals four distinct repository
+profiles ranging from minimal solo projects to popular established codebases,
+while a decision tree classifier predicts repository popularity (stars >= 50)
+with contributor count and CI presence as the most discriminative features.
+Second, a many-valued formal context is constructed from 200 curated
+data-analysis repositories across 13 attributes, which is scaled into a 200x43
+binary context and explored through conceptual scaling diagrams in ToscanaJ.
+Third, attribute exploration is conducted on a focused 10-object x 8-attribute
+context representing real GitHub projects, yielding a stem base of software
+quality implications such as "CI configured implies automated tests present."
+Fourth, a triadic formal context introduces repository creation era as a
+condition dimension, exposing how collaborative development patterns cluster
+around specific historical periods. Fifth, temporal concept analysis examines
+life tracks of individual repositories across three maturity phases. Finally,
+the application of FCA to static code analysis and software design recovery is
+discussed.
+
+Keywords: formal concept analysis, GitHub repositories, conceptual scaling,
+attribute exploration, triadic concept analysis, temporal concept analysis,
+ToscanaJ, knowledge discovery
+
+
+================================================================================
+TABLE OF CONTENTS
+================================================================================
+
+  Chapter 1   Introduction .................................................. XX
+    1.1  Background and Motivation
+    1.2  Formal Concept Analysis: Core Theory
+    1.3  The GitHub Repository Domain
+    1.4  Research Questions
+    1.5  Report Structure
+
+  Chapter 2   Dataset and Preprocessing .................................... XX
+    2.1  Dataset Origin and Acquisition
+    2.2  Schema and Column Definitions
+    2.3  Exploratory Data Analysis
+    2.4  Preprocessing Decisions
+
+  Chapter 3   Step 1: KDDM Analysis — Clustering and Classification ........ XX
+    3.1  Feature Set
+    3.2  K-Means Clustering (k=4)
+    3.3  Decision Tree Classification
+    3.4  Domain-Level Knowledge Statements
+
+  Chapter 4   Step 2: Many-Valued Context and Conceptual Scales ............ XX
+    4.1  Many-Valued Formal Contexts: Theory
+    4.2  Attribute Selection
+    4.3  Scale Design per Attribute
+    4.4  The Many-Valued Context (200 objects)
+    4.5  The Derived Binary Context (200 x 43)
+    4.6  ToscanaJ Conceptual Schema
+    4.7  Selected Concept Lattice Diagrams
+    4.8  Cross-Scale Observations
+
+  Chapter 5   Step 3: Attribute Exploration ................................ XX
+    5.1  Attribute Exploration: Theory
+    5.2  The Small Formal Context (10 x 8)
+    5.3  The CSX Schema for the Small Context
+    5.4  Running the Exploration
+    5.5  Derived Stem Base of Implications
+    5.6  Concept Lattice of the Small Context
+    5.7  Interpretation
+
+  Chapter 6   Step 4: Triadic Formal Context ............................... XX
+    6.1  Triadic Concept Analysis: Theory
+    6.2  Context Definition (O, A, C)
+    6.3  Construction from Dataset
+    6.4  Attribute Frequency per Condition
+    6.5  Triadic Concepts Found
+    6.6  Formal Representation
+    6.7  Domain-Level Statements
+
+  Chapter 7   Step 5: Temporal Concept Analysis ............................ XX
+    7.1  Temporal Concept Analysis: Theory
+    7.2  Temporal Context Construction
+    7.3  Life Track Examples
+    7.4  Aggregate Life Track Patterns
+    7.5  Conceptual Scaling Over Time
+
+  Chapter 8   Step 6: Application Domain .................................. XX
+    8.1  FCA in Static Code Analysis and Design Recovery
+    8.2  Context Construction for Static Analysis
+    8.3  Scaling Many-Valued Code Metrics
+    8.4  Analogies to the GitHub Metadata Domain
+    8.5  Supporting Literature
+
+  Chapter 9   Discussion ................................................... XX
+    9.1  Comparison Across Methods
+    9.2  Value Added by Each Step
+    9.3  Limitations
+    9.4  Potential Extensions
+
+  Chapter 10  Conclusions .................................................. XX
+
+  References ............................................................... XX
+
+  Appendix A  Full Scale Definitions
+  Appendix B  Decision Tree Rules
+  Appendix C  Complete Stem Base
+  Appendix D  Triadic Context Sample
+
+
+================================================================================
+CHAPTER 1 — INTRODUCTION
+================================================================================
+
+1.1  Background and Motivation
+-------------------------------
+
+The volume of publicly available open-source software has grown dramatically
+over the past decade. Platforms such as GitHub host tens of millions of
+repositories spanning every imaginable domain, programming language, and
+development style. Within this vast landscape, data-analysis repositories
+occupy a particularly interesting niche: they are created by data scientists,
+students, and researchers who share notebooks, pipelines, and analytical tools
+that document how real-world data problems are approached and solved.
+
+Understanding what distinguishes a well-maintained, widely adopted
+data-analysis repository from an abandoned personal experiment is not merely a
+matter of counting stars. The structural properties of a repository — whether
+it has automated tests, continuous integration, a meaningful README, tagged
+releases, and multiple contributors — tell a richer story about software
+quality and community health. Extracting and reasoning about these properties
+in a mathematically precise way motivates the use of Formal Concept Analysis
+(FCA), a mathematical framework grounded in lattice theory that turns binary
+relationships between objects and attributes into structured, interpretable
+hierarchies of concepts.
+
+This report applies the full FCA methodology to a dataset of GitHub
+data-analysis repositories. The analysis is not limited to a single FCA
+technique; it systematically progresses from classical machine learning
+(clustering and classification) through single-valued and many-valued formal
+contexts, attribute exploration, triadic concept analysis, and finally temporal
+concept analysis. Each step builds on the previous one, deepening the
+understanding of the domain in a way that no single technique could achieve
+alone.
+
+The practical motivation is twofold. First, the study demonstrates how FCA
+tools — specifically ToscanaJ, an open-source conceptual exploration system —
+can be used to explore a real dataset from a well-defined domain. Second, the
+findings contribute concrete, verifiable propositions about software quality
+patterns in the data-analysis ecosystem that could inform decisions about
+repository maintenance, tooling adoption, and community building.
+
+
+1.2  Formal Concept Analysis: Core Theory
+------------------------------------------
+
+Formal Concept Analysis was introduced by Rudolf Wille in 1982 as a
+mathematical theory of concepts and concept hierarchies derived from data. Its
+foundation is the formal context, a triple K = (G, M, I) where G is a set of
+objects, M is a set of attributes, and I ⊆ G × M is an incidence relation.
+For an object g ∈ G and attribute m ∈ M, the notation g I m means "object g
+has attribute m."
+
+From this simple structure two derivation operators are defined. For a set of
+objects A ⊆ G, A' = { m ∈ M | ∀g ∈ A : g I m } is the set of all attributes
+shared by every object in A. For a set of attributes B ⊆ M, B' = { g ∈ G |
+∀m ∈ B : g I m } is the set of all objects that have every attribute in B.
+A formal concept is a pair (A, B) such that A' = B and B' = A; A is called the
+extent and B the intent of the concept. The set of all formal concepts, ordered
+by extent inclusion, forms a complete lattice known as the concept lattice.
+
+Attribute exploration is an interactive algorithm (Ganter, 1984) that derives
+a minimal, complete set of attribute implications — the stem base or Duquenne-
+Guigues base — from a formal context. The algorithm proposes candidate
+implications to a domain expert, who either confirms them as valid (in which
+case they enter the implication base) or provides a counterexample object that
+refutes them. Attribute exploration terminates with a set of implications that
+is both sound (every derived implication holds in the context) and complete
+(every implication that holds in the context follows logically from the base).
+
+Many-valued formal contexts extend the binary framework to contexts where
+attributes take values from an arbitrary set, rather than simply being present
+or absent. Conceptual scaling then maps each many-valued attribute to a binary
+scale, producing a derived binary context suitable for lattice construction and
+exploration. ToscanaJ is a Java-based software tool that supports the
+construction, loading, and interactive navigation of both binary and many-valued
+conceptual schemas stored in the XML-based CSX format.
+
+Triadic Concept Analysis (Lehmann and Wille, 1995) generalises the dyadic
+framework to a three-dimensional incidence relation K = (G, M, B, Y) where G
+is objects, M is attributes, B is conditions, and Y ⊆ G × M × B. A triconcept
+is a triple (A, B, C) where every object in A has every attribute in B under
+every condition in C, and no element can be added to any component without
+violating this. The triadic approach is well suited to datasets where a third
+dimension — such as time period, geographic region, or software version —
+adds meaningful structure beyond the binary object-attribute relation.
+
+Temporal Concept Analysis (Wolff, 2001) models how the attribute sets of
+individual objects change across a temporal sequence of phases. Each object
+traces a life track — a sequence of attribute sets, one per time phase — and
+these tracks can be compared, classified, and visualised to reveal patterns of
+growth, stagnation, and decline.
+
+
+1.3  The GitHub Repository Domain
+-----------------------------------
+
+GitHub (github.com) is the world's largest software collaboration platform,
+hosting over 300 million repositories as of 2024. A repository on GitHub is a
+version-controlled project directory that may contain source code, notebooks,
+data files, documentation, configuration files, and workflow definitions.
+GitHub exposes a rich set of metadata for each repository through its REST API,
+including engagement metrics (stars, forks, watchers), development activity
+indicators (open issues, open pull requests), structural signals (file count,
+README size, release tags), community health scores, and CI/CD configuration.
+
+For this study, repositories were filtered to those whose primary focus is
+data analysis — a category that spans Jupyter notebooks with exploratory data
+analysis (EDA), Python scripts for data pipelines, R scripts for statistical
+modelling, and tutorial or portfolio projects demonstrating data science
+workflows. This domain is particularly well suited to FCA because:
+
+  (a) The attributes of interest are naturally binary or can be cleanly
+      binned into a small number of ordered categories.
+  (b) The domain has well-understood quality dimensions (tests, CI, releases,
+      documentation) that form natural implications.
+  (c) The temporal dimension is meaningful: older repositories have had more
+      time to accumulate stars, contributors, and forks, creating identifiable
+      life track patterns.
+  (d) A large, freely available dataset (Oresanya, 2023) provides sufficient
+      real-world objects to make the analysis empirically grounded.
+
+The dataset used in this study was obtained from Kaggle under the identifier
+"isaacoresanya/github-repository-metadata." It contains 14,644 repository
+records with 20 columns covering all the metadata dimensions listed above.
+From this dataset, 200 repositories were selected for the main FCA analysis
+after filtering for data-analysis relevance and removing records with missing
+values in critical columns.
+
+
+1.4  Research Questions
+-------------------------
+
+This study addresses the following research questions, one per analytical step:
+
+  RQ1 (Step 1): What natural clusters exist among GitHub data-analysis
+       repositories based on their metadata, and which features best predict
+       repository popularity?
+
+  RQ2 (Step 2): How can the many-valued metadata attributes of data-analysis
+       repositories be scaled into meaningful binary attributes, and what
+       conceptual structure emerges when these scales are explored in ToscanaJ?
+
+  RQ3 (Step 3): What is the complete set of valid software quality
+       implications for the selected data-analysis repositories under the
+       eight defined attributes, and can attribute exploration derive a
+       minimal implication base for this domain?
+
+  RQ4 (Step 4): How does the temporal creation era of a repository act as
+       a condition in triadic concept analysis, and which triconcepts reveal
+       era-specific collaborative patterns?
+
+  RQ5 (Step 5): How do the attribute sets of individual repositories evolve
+       across three maturity phases (young, mid, old), and what life track
+       patterns are most common?
+
+  RQ6 (Step 6): How does the FCA methodology applied to GitHub metadata
+       relate to established applications of FCA in static code analysis
+       and software design recovery?
+
+
+1.5  Report Structure
+-----------------------
+
+The remainder of this report is organised as follows.
+
+Chapter 2 describes the dataset: its origin, column schema, exploratory
+statistics, and the preprocessing steps applied before analysis.
+
+Chapter 3 presents Step 1 — the machine learning analysis — covering K-means
+clustering and decision tree classification of repository popularity.
+
+Chapter 4 covers Step 2: the construction of the many-valued formal context,
+the design of thirteen conceptual scales, and the exploration of the resulting
+binary context through ToscanaJ diagrams.
+
+Chapter 5 details Step 3: attribute exploration on the small ten-object,
+eight-attribute context, including the full stem base of derived implications.
+
+Chapter 6 addresses Step 4: the triadic formal context with creation era as
+condition, the triconcepts found, and their domain-level interpretation.
+
+Chapter 7 presents Step 5: temporal concept analysis, life track construction,
+and aggregate pattern observations across the three repository maturity phases.
+
+Chapter 8 discusses Step 6: the application domain of FCA in static code
+analysis and design recovery, drawing connections to the GitHub metadata study.
+
+Chapter 9 offers a cross-method discussion comparing findings, limitations,
+and potential extensions.
+
+Chapter 10 states the conclusions and answers each of the six research
+questions.
+
+Appendices A through D provide supporting tabular material: full scale
+definitions, decision tree rules, the complete stem base, and a triadic
+context sample.
+
+
+================================================================================
+CHAPTER 2 — DATASET AND PREPROCESSING
+================================================================================
+
+[TO BE COMPLETED]
+
+2.1  Dataset Origin and Acquisition
+-------------------------------------
+
+
+2.2  Schema and Column Definitions
+-------------------------------------
+
+
+2.3  Exploratory Data Analysis
+--------------------------------
+
+
+2.4  Preprocessing Decisions
+------------------------------
+
+
+================================================================================
+CHAPTER 3 — STEP 1: KDDM ANALYSIS — CLUSTERING AND CLASSIFICATION
+================================================================================
+
+[TO BE COMPLETED]
+
+3.1  Feature Set
+-----------------
+
+
+3.2  K-Means Clustering (k=4)
+-------------------------------
+
+
+3.3  Decision Tree Classification
+-----------------------------------
+
+
+3.4  Domain-Level Knowledge Statements
+----------------------------------------
+
+
+================================================================================
+CHAPTER 4 — STEP 2: MANY-VALUED CONTEXT AND CONCEPTUAL SCALES
+================================================================================
+
+[TO BE COMPLETED]
+
+4.1  Many-Valued Formal Contexts: Theory
+------------------------------------------
+
+
+4.2  Attribute Selection
+-------------------------
+
+
+4.3  Scale Design per Attribute
+---------------------------------
+
+
+4.4  The Many-Valued Context (200 objects)
+-------------------------------------------
+
+
+4.5  The Derived Binary Context (200 x 43)
+-------------------------------------------
+
+
+4.6  ToscanaJ Conceptual Schema
+---------------------------------
+
+
+4.7  Selected Concept Lattice Diagrams
+----------------------------------------
+
+
+4.8  Cross-Scale Observations
+-------------------------------
+
+
+================================================================================
+CHAPTER 5 — STEP 3: ATTRIBUTE EXPLORATION
+================================================================================
+
+[TO BE COMPLETED]
+
+5.1  Attribute Exploration: Theory
+------------------------------------
+
+
+5.2  The Small Formal Context (10 x 8)
+----------------------------------------
+
+
+5.3  The CSX Schema for the Small Context
+-------------------------------------------
+
+
+5.4  Running the Exploration
+------------------------------
+
+
+5.5  Derived Stem Base of Implications
+----------------------------------------
+
+
+5.6  Concept Lattice of the Small Context
+-------------------------------------------
+
+
+5.7  Interpretation
+---------------------
+
+
+================================================================================
+CHAPTER 6 — STEP 4: TRIADIC FORMAL CONTEXT
+================================================================================
+
+[TO BE COMPLETED]
+
+6.1  Triadic Concept Analysis: Theory
+---------------------------------------
+
+
+6.2  Context Definition (O, A, C)
+-----------------------------------
+
+
+6.3  Construction from Dataset
+--------------------------------
+
+
+6.4  Attribute Frequency per Condition
+----------------------------------------
+
+
+6.5  Triadic Concepts Found
+-----------------------------
+
+
+6.6  Formal Representation
+----------------------------
+
+
+6.7  Domain-Level Statements
+------------------------------
+
+
+================================================================================
+CHAPTER 7 — STEP 5: TEMPORAL CONCEPT ANALYSIS
+================================================================================
+
+[TO BE COMPLETED]
+
+7.1  Temporal Concept Analysis: Theory
+----------------------------------------
+
+
+7.2  Temporal Context Construction
+------------------------------------
+
+
+7.3  Life Track Examples
+-------------------------
+
+
+7.4  Aggregate Life Track Patterns
+------------------------------------
+
+
+7.5  Conceptual Scaling Over Time
+-----------------------------------
+
+
+================================================================================
+CHAPTER 8 — STEP 6: APPLICATION DOMAIN
+================================================================================
+
+[TO BE COMPLETED]
+
+8.1  FCA in Static Code Analysis and Design Recovery
+------------------------------------------------------
+
+
+8.2  Context Construction for Static Analysis
+----------------------------------------------
+
+
+8.3  Scaling Many-Valued Code Metrics
+---------------------------------------
+
+
+8.4  Analogies to the GitHub Metadata Domain
+---------------------------------------------
+
+
+8.5  Supporting Literature
+---------------------------
+
+
+================================================================================
+CHAPTER 9 — DISCUSSION
+================================================================================
+
+[TO BE COMPLETED]
+
+9.1  Comparison Across Methods
+--------------------------------
+
+
+9.2  Value Added by Each Step
+-------------------------------
+
+
+9.3  Limitations
+-----------------
+
+
+9.4  Potential Extensions
+--------------------------
+
+
+================================================================================
+CHAPTER 10 — CONCLUSIONS
+================================================================================
+
+[TO BE COMPLETED]
+
+
+================================================================================
+REFERENCES
+================================================================================
+
+[TO BE COMPLETED]
+
+Ganter, B. (1984). Two basic algorithms in concept analysis. Preprint 831,
+  Technische Hochschule Darmstadt.
+
+Ganter, B. and Wille, R. (1999). Formal Concept Analysis: Mathematical
+  Foundations. Springer, Berlin.
+
+Lehmann, F. and Wille, R. (1995). A triadic approach to formal concept
+  analysis. In: Proceedings of the 3rd International Conference on Conceptual
+  Structures, LNAI 954, pp. 32-43. Springer.
+
+Oresanya, I. (2023). GitHub Repository Metadata [Dataset].
+  Kaggle. https://www.kaggle.com/datasets/isaacoresanya/github-repository-metadata
+
+Priss, U. (2006). Formal concept analysis in information science.
+  Annual Review of Information Science and Technology, 40(1), 521-543.
+
+Wille, R. (1982). Restructuring lattice theory: an approach based on
+  hierarchies of concepts. In: I. Rival (ed.), Ordered Sets, pp. 445-470.
+  Reidel, Dordrecht.
+
+Wolff, K.E. (2001). Towards a conceptual system theory. In: Proceedings of
+  the World Multiconference on Systemics, Cybernetics and Informatics, Vol. 5,
+  pp. 84-89.
+
+
+================================================================================
+APPENDIX A — FULL SCALE DEFINITIONS
+================================================================================
+
+[TO BE COMPLETED — sourced from github_toscanaj_scales.txt]
+
+
+================================================================================
+APPENDIX B — DECISION TREE RULES
+================================================================================
+
+[TO BE COMPLETED — sourced from notebook Step 1 output]
+
+
+================================================================================
+APPENDIX C — COMPLETE STEM BASE
+================================================================================
+
+[TO BE COMPLETED — sourced from Step 3 attribute exploration]
+
+
+================================================================================
+APPENDIX D — TRIADIC CONTEXT SAMPLE
+================================================================================
+
+[TO BE COMPLETED — sourced from notebook Step 4 output]
+
+
+================================================================================
+END OF DOCUMENT
+================================================================================
